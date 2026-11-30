@@ -3,8 +3,8 @@
   "short_name": "Expense Tracker",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#e8f1f0",
-  "theme_color": "#0e8991",
+  "background_color": "#08090C",
+  "theme_color": "#08090C",
   "orientation": "portrait-primary",
   "icons": [
     {
