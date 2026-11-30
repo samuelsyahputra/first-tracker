@@ -1,4 +1,4 @@
-const CACHE_NAME = 'trk-v12';
+const CACHE_NAME = 'trk-v13';
 const ASSETS = [
   './',
   './index.html',
