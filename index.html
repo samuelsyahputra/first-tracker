@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="./icons/icon-180.png">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>Tally</title>
+<title>Expense Tracker</title>
 <style>
 :root {
   color-scheme: dark;
@@ -371,6 +371,7 @@ section > h2 {
 
 /* Charts & Reports */
 .cv { position: relative; height: 215px; }
+.cv-burn { height: 195px; }
 .cv-donut { height: 232px; }
 .donut-center {
   position: absolute;
@@ -442,9 +443,141 @@ section > h2 {
 .st small { display: block; color: var(--dim); font-size: 12px; margin-bottom: 4px; }
 .st b { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13.5px; font-weight: 600; }
 
-.tren-head { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 8px; }
+.tren-head { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 8px; gap: 8px; }
 .tren-head h2 { margin: 0; font-size: 14.5px; font-weight: 600; color: var(--tx); }
 .tren-sub { font-family: var(--mono); font-size: 11.5px; color: var(--dim); display: inline-flex; align-items: center; gap: 6px; }
+
+/* Cumulative Burn Rate Meta Pill & Footer */
+.burn-pill {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 99px;
+  border: 1px solid var(--gb);
+  background: var(--well);
+  color: var(--mut);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.burn-pill.over { color: var(--out); background: rgba(229, 115, 138, 0.10); border-color: rgba(229, 115, 138, 0.30); }
+.burn-pill.under { color: var(--in); background: rgba(56, 198, 149, 0.10); border-color: rgba(56, 198, 149, 0.30); }
+.burn-pill.even { color: var(--ac); background: var(--ac-bg); border-color: var(--ac-br); }
+
+.burn-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid var(--br);
+  font-size: 12px;
+  color: var(--dim);
+}
+.burn-foot b {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--tx);
+  font-weight: 600;
+}
+
+/* Category Movers */
+.mv-row {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  gap: 11px;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--br);
+}
+.mv-row:first-child { padding-top: 2px; }
+.mv-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+
+.mv-ic {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--well);
+  box-shadow: var(--well-sh);
+  border: 1px solid rgba(255, 255, 255, 0.045);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 600;
+  font-style: normal;
+  color: var(--mut);
+}
+
+.mv-info { min-width: 0; }
+.mv-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.mv-top b {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--tx);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mv-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  color: var(--dim);
+}
+.mv-cur { color: var(--mut); font-weight: 500; }
+
+.mv-track {
+  height: 5px;
+  background: var(--well);
+  box-shadow: var(--well-sh);
+  border-radius: 99px;
+  margin-top: 7px;
+  overflow: hidden;
+}
+.mv-track i { display: block; height: 100%; border-radius: 99px; }
+
+.mv-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+.mv-badge {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid transparent;
+}
+.mv-badge svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.mv-badge.up { color: var(--out); background: rgba(229, 115, 138, 0.10); border-color: rgba(229, 115, 138, 0.28); }
+.mv-badge.dn { color: var(--in); background: rgba(56, 198, 149, 0.10); border-color: rgba(56, 198, 149, 0.28); }
+.mv-badge.nw { color: var(--ac); background: var(--ac-bg); border-color: var(--ac-br); }
+.mv-badge.fl { color: var(--mut); background: var(--well); border-color: var(--gb); }
+
+.mv-diff {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--dim);
+}
 
 /* Z-2 Detached Floating Pill Navigation */
 nav {
@@ -740,7 +873,7 @@ input:focus, select:focus, button:focus-visible {
   opacity: 0;
   transition: opacity .14s ease;
   min-width: 120px;
-  max-width: 230px;
+  max-width: 240px;
 }
 #g-tip.on { opacity: 1; }
 #g-tip .gt-h { font-size: 11.5px; color: var(--mut); font-weight: 500; margin-bottom: 4px; }
@@ -788,7 +921,7 @@ input:focus, select:focus, button:focus-visible {
 }
 
 .cfg-reset {
-  margin: 22px auto 0;
+  margin: 24px auto 0;
   display: block;
   background: var(--well);
   box-shadow: var(--well-sh);
@@ -905,13 +1038,13 @@ input:focus, select:focus, button:focus-visible {
 <div id="p-setup" class="hide">
   <div class="setup-card">
     <h1>Welcome</h1>
-    <p>Spend Smart. See Everything.</p>
-    <label for="setup-url">Apps Script URL</label>
-    <input id="setup-url" type="url" placeholder="Input URL here" autocomplete="off" spellcheck="false">
+    <p>Enter your Apps Script URL &amp; Token to connect this app to your Google Sheet.</p>
+    <label for="setup-url">Apps Script URL (/exec)</label>
+    <input id="setup-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" spellcheck="false">
 
     <label for="setup-token" style="margin-top:14px;">App Token</label>
     <div class="pwd-wrap">
-      <input id="setup-token" type="password" placeholder="Input token here" autocomplete="off" spellcheck="false">
+      <input id="setup-token" type="password" placeholder="Paste token here" autocomplete="off" spellcheck="false">
       <button id="setup-toggle" type="button">SHOW</button>
     </div>
 
@@ -991,6 +1124,24 @@ input:focus, select:focus, button:focus-visible {
       </div>
       <div class="card"><div class="cv"><canvas id="c3"></canvas></div></div>
       <div class="st" id="tst"></div>
+
+      <!-- Cumulative Burn Rate -->
+      <div class="tren-head" style="margin-top:22px">
+        <h2>Cumulative burn rate</h2>
+        <span class="burn-pill" id="burn-pill">vs last month</span>
+      </div>
+      <div class="card">
+        <div class="cv cv-burn"><canvas id="cburn"></canvas></div>
+        <div class="burn-foot" id="burn-foot"></div>
+      </div>
+
+      <!-- Category Movers -->
+      <div class="tren-head" style="margin-top:22px">
+        <h2>Category movers</h2>
+        <span class="tren-sub" id="mov-sub">vs last month</span>
+      </div>
+      <div class="card" id="movers"></div>
+
       <button id="reset-cfg" class="cfg-reset">Reset API Settings</button>
     </section>
   </main>
@@ -1096,7 +1247,7 @@ const shiftYm = (ym, n) => {
 
 const fdate = t => { const [y, m, d] = t.split('-'); return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' }); };
 let S = { tab: 'home', tipe: 'Pengeluaran', kat: null, baru: false, ikon: '', ctipe: 'Pengeluaran', trange: '3m', f: 'all', fd: '', fk: '', sel: null, sk: -1, priv: (() => { try { return localStorage.getItem('trk_priv') === '1'; } catch (e) { return false; } })(), bulan: today().slice(0, 7), d: null }, ch = {};
-let trenReqId = 0;
+let trenReqId = 0, subTrenReqId = 0;
 
 /* Z-3 Floating Glass Tooltip Helpers */
 const gTip = $('#g-tip');
@@ -1111,7 +1262,7 @@ function showTip(html, x, y) {
 function hideTip() { gTip.classList.remove('on'); }
 window.addEventListener('scroll', hideTip, { passive: true });
 document.addEventListener('touchstart', e => {
-  if (!e.target.closest('#donut, #wk, #c3')) hideTip();
+  if (!e.target.closest('#donut, #wk, #c3, #cburn')) hideTip();
 }, { passive: true });
 
 function toast(m, err) { const t = $('#toast'); t.textContent = m; t.className = 'show' + (err ? ' err' : ''); setTimeout(() => t.className = '', 2400); }
@@ -1219,6 +1370,23 @@ $('#reset-cfg').onclick = (e) => {
 
 const cget = b => { try { return JSON.parse(localStorage.getItem('trk:' + b)); } catch (e) { return null; } };
 const cset = (b, d) => { try { localStorage.setItem('trk:' + b, JSON.stringify(d)); } catch (e) {} };
+
+const monthFetchMap = {};
+async function ensureMonthData(ym) {
+  if (ym === S.bulan && S.d) return S.d;
+  const cached = cget(ym);
+  if (cached) return cached;
+  if (!monthFetchMap[ym]) {
+    monthFetchMap[ym] = run('load', { bulan: ym }).then(d => {
+      cset(ym, d);
+      return d;
+    }).finally(() => {
+      delete monthFetchMap[ym];
+    });
+  }
+  return monthFetchMap[ym];
+}
+
 let chartP = null;
 const loadChart = () => window.Chart ? Promise.resolve() : chartP || (chartP = new Promise((ok, no) => {
   const x = document.createElement('script'); x.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js';
@@ -1249,9 +1417,12 @@ const Y0 = new Date().getFullYear();
 $('#sy').innerHTML = Array.from({ length: 7 }, (_, i) => `<option>${Y0 - 5 + i}</option>`).join('');
 $('#sm').onchange = $('#sy').onchange = () => { S.bulan = $('#sy').value + '-' + pad($('#sm').value); S.sel = null; S.sk = -1; hideTip(); load(); };
 
-/* Lucide Eye / Eye-Off Icons */
+/* Lucide Icons */
 const EYE_ON = '<svg viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYE_OFF = '<svg viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>';
+const UP_RIGHT_SVG = '<svg viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
+const DOWN_RIGHT_SVG = '<svg viewBox="0 0 24 24"><path d="m7 7 10 10"/><path d="M17 7v10H7"/></svg>';
+const SPARK_SVG = '<svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M3 12h18"/></svg>';
 
 function setEye() {
   const b = $('#eye');
@@ -1262,7 +1433,10 @@ function setEye() {
 }
 $('#eye').onclick = () => { S.priv = !S.priv; try { localStorage.setItem('trk_priv', S.priv ? '1' : '0'); } catch (e) {} hideTip(); setEye(); paint(); };
 
-const getIkon = (tipe, kat) => (S.d && S.d.ikon && S.d.ikon[tipe] && S.d.ikon[tipe][kat]) || '';
+const getIkon = (tipe, kat, src) => {
+  const data = src || S.d;
+  return (data && data.ikon && data.ikon[tipe] && data.ikon[tipe][kat]) || '';
+};
 const katLabel = (tipe, kat) => { const ik = getIkon(tipe, kat); return (ik ? esc(ik) + ' ' : '') + esc(kat); };
 
 const TRASH_SVG = '<svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>';
@@ -1413,7 +1587,7 @@ function drawWeek() {
   const t = S.ctipe, ws = wkStart(), days = Array.from({ length: 7 }, (_, i) => addD(ws, i)), ids = days.map(ymd);
   [...new Set(ids.map(x => x.slice(0, 7)))].filter(m => m !== S.bulan && !cget(m) && !wReq[m]).forEach(m => {
     wReq[m] = 1;
-    run('load', { bulan: m }).then(d => { cset(m, d); drawWeek(); }).catch(() => {}).finally(() => delete wReq[m]);
+    ensureMonthData(m).then(() => drawWeek()).catch(() => {}).finally(() => delete wReq[m]);
   });
   const lastD = ymd(new Date(+S.bulan.slice(0, 4), +S.bulan.slice(5), 0));
   $('#wprev').disabled = ids[0] <= S.bulan + '-01'; $('#wnext').disabled = ymd(addD(ws, 7)) > lastD;
@@ -1465,18 +1639,14 @@ function renderRep() {
 
 async function getYearTrend(currentYm, currentTrend) {
   const prevYm = shiftYm(currentYm, -6);
-  let prevData = cget(prevYm);
-  if (!prevData) {
-    prevData = await run('load', { bulan: prevYm });
-    cset(prevYm, prevData);
-  }
+  const prevData = await ensureMonthData(prevYm);
   const map = new Map();
   (prevData && prevData.trend ? prevData.trend : []).forEach(x => map.set(x.ym, x));
   currentTrend.forEach(x => map.set(x.ym, x));
   return [...map.values()].sort((a, b) => a.ym.localeCompare(b.ym)).slice(-12);
 }
 
-/* Trends Chart (Chart.js) with External Z-3 Floating Glass Tooltip */
+/* Trends Main Bar Chart (Chart.js) */
 function drawTrenChart(labels, outData, inData, tipTitleCb) {
   if (S.tab !== 'tren') return;
   if (!window.Chart) { loadChart().then(renderTren).catch(() => {}); return; }
@@ -1530,12 +1700,277 @@ function drawTrenChart(labels, outData, inData, tipTitleCb) {
   });
 }
 
+/* Cumulative Burn Rate Area/Line Chart (Chart.js + Z-3 Glass Tooltip) */
+function drawBurnChart(curDaily, prevData, ym) {
+  const [y, m] = ym.split('-').map(Number);
+  const daysInMon = new Date(y, m, 0).getDate();
+  const td = today();
+  const isCurrentMon = td.slice(0, 7) === ym;
+  const activeDay = isCurrentMon ? Math.min(+td.slice(8), daysInMon) : daysInMon;
+
+  const labels = Array.from({ length: daysInMon }, (_, i) => String(i + 1));
+
+  // Build cumulative current month array (stops at today if viewing active month)
+  let runCur = 0;
+  const cumCur = Array.from({ length: daysInMon }, (_, i) => {
+    if (i + 1 > activeDay) return null;
+    runCur += (curDaily[i] || 0);
+    return runCur;
+  });
+
+  // Build cumulative previous month array (or linear pace from trend if daily array unavailable)
+  const prevDaily = prevData && prevData.harian && prevData.harian.Pengeluaran ? prevData.harian.Pengeluaran : null;
+  const prevTotalFallback = S.d && S.d.trend && S.d.trend.length > 1 ? S.d.trend[S.d.trend.length - 2].keluar : 0;
+  let cumPrev = [];
+  if (prevDaily && prevDaily.length) {
+    let runPrev = 0;
+    const pLen = prevDaily.length;
+    cumPrev = Array.from({ length: daysInMon }, (_, i) => {
+      if (i < pLen) runPrev += (prevDaily[i] || 0);
+      return runPrev;
+    });
+  } else if (prevTotalFallback > 0) {
+    cumPrev = Array.from({ length: daysInMon }, (_, i) => Math.round(prevTotalFallback * ((i + 1) / daysInMon)));
+  }
+
+  // Update pacing pill & footer summary
+  const pill = $('#burn-pill');
+  const curAtDay = cumCur[Math.max(0, activeDay - 1)] || 0;
+  const prevAtDay = cumPrev.length ? (cumPrev[Math.min(activeDay - 1, cumPrev.length - 1)] || 0) : 0;
+
+  if (prevAtDay > 0) {
+    const diffPct = Math.round((curAtDay - prevAtDay) / prevAtDay * 100);
+    if (diffPct > 2) {
+      pill.className = 'burn-pill over';
+      pill.textContent = (S.priv ? '▲ Higher' : `▲ +${diffPct}%`) + ' pace';
+    } else if (diffPct < -2) {
+      pill.className = 'burn-pill under';
+      pill.textContent = (S.priv ? '▼ Lower' : `▼ ${diffPct}%`) + ' pace';
+    } else {
+      pill.className = 'burn-pill even';
+      pill.textContent = '• On pace';
+    }
+  } else {
+    pill.className = 'burn-pill';
+    pill.textContent = isCurrentMon ? `Day ${activeDay} of ${daysInMon}` : `${daysInMon} days`;
+  }
+
+  const dailyVel = activeDay > 0 ? curAtDay / activeDay : 0;
+  const projected = Math.round(dailyVel * daysInMon);
+  $('#burn-foot').innerHTML = isCurrentMon
+    ? `<span>Pace <b>${rp(dailyVel)}</b>/day</span><span>Est. EOM <b>${rp(projected)}</b></span>`
+    : `<span>Daily avg <b>${rp(dailyVel)}</b></span><span>Month total <b>${rp(curAtDay)}</b></span>`;
+
+  if (S.tab !== 'tren' || !window.Chart) return;
+  chartBase();
+
+  const canvas = $('#cburn');
+  const ctx = canvas.getContext('2d');
+  const grad = ctx.createLinearGradient(0, 0, 0, 185);
+  grad.addColorStop(0, 'rgba(34, 184, 207, 0.28)');
+  grad.addColorStop(1, 'rgba(34, 184, 207, 0.0)');
+
+  const datasets = [
+    {
+      label: 'This month',
+      data: cumCur,
+      borderColor: '#22B8CF',
+      backgroundColor: grad,
+      fill: true,
+      tension: 0.32,
+      borderWidth: 2.2,
+      pointRadius: (c) => c.dataIndex === activeDay - 1 ? 4 : 0,
+      pointHoverRadius: 4.5,
+      pointBackgroundColor: '#22B8CF',
+      pointBorderColor: '#08090C',
+      pointBorderWidth: 1.5
+    }
+  ];
+
+  if (cumPrev.length) {
+    datasets.push({
+      label: 'Last month',
+      data: cumPrev,
+      borderColor: 'rgba(161, 161, 170, 0.48)',
+      backgroundColor: 'transparent',
+      borderDash: [4, 4],
+      fill: false,
+      tension: 0.32,
+      borderWidth: 1.6,
+      pointRadius: 0,
+      pointHoverRadius: 3.5,
+      pointBackgroundColor: '#A1A1AA'
+    });
+  }
+
+  const curMonLabel = new Date(y, m - 1, 1).toLocaleDateString('en-US', { month: 'short' });
+
+  setChart('cburn', {
+    type: 'line',
+    data: { labels, datasets },
+    options: {
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { boxWidth: 12, boxHeight: 3, color: '#A1A1AA', font: { size: 11.5 } }
+        },
+        tooltip: {
+          enabled: false,
+          external: ({ chart, tooltip }) => {
+            if (tooltip.opacity === 0) { hideTip(); return; }
+            const rect = chart.canvas.getBoundingClientRect();
+            const dayNum = tooltip.dataPoints[0].label;
+            const rows = tooltip.dataPoints
+              .filter(dp => dp.parsed.y !== null && dp.parsed.y !== undefined)
+              .map(dp => {
+                const col = dp.datasetIndex === 0 ? '#22B8CF' : '#A1A1AA';
+                return `<div class="gt-r"><span class="gt-l"><i class="gt-d" style="background:${col}"></i>${esc(dp.dataset.label)}</span><span class="gt-v">${rp(dp.parsed.y)}</span></div>`;
+              }).join('');
+            if (!rows) { hideTip(); return; }
+            showTip(`<div class="gt-h">${esc(curMonLabel)} ${esc(dayNum)} · Cumulative</div>${rows}`, rect.left + tooltip.caretX, rect.top + tooltip.caretY);
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: {
+            maxRotation: 0,
+            autoSkip: true,
+            maxTicksLimit: 8,
+            font: { family: '"JetBrains Mono", ui-monospace, monospace', size: 10.5 }
+          }
+        },
+        y: valAxis
+      }
+    }
+  });
+}
+
+/* Category Movers (Current Month vs Previous Month) */
+function renderCategoryMovers(curData, prevData, prevYm, loadingPrev) {
+  const prevMonLabel = new Date(+prevYm.slice(0, 4), +prevYm.slice(5) - 1, 1)
+    .toLocaleDateString('en-US', { month: 'short', year: '2-digit' });
+  $('#mov-sub').innerHTML = loadingPrev
+    ? '<span class="spin sm dark"></span>Comparing…'
+    : 'vs ' + prevMonLabel;
+
+  const curKat = (curData && curData.kat && curData.kat.Pengeluaran) || [];
+  const prevKat = (prevData && prevData.kat && prevData.kat.Pengeluaran) || [];
+
+  if (!curKat.length && !prevKat.length) {
+    $('#movers').innerHTML = '<div class="empty">No category activity to compare yet.</div>';
+    return;
+  }
+
+  if (!prevData && loadingPrev) {
+    $('#movers').innerHTML = '<div class="empty"><span class="spin sm dark" style="display:inline-block;vertical-align:middle;margin-right:8px"></span>Loading previous month categories…</div>';
+    return;
+  }
+
+  const curMap = new Map(curKat);
+  const prevMap = new Map(prevKat);
+  const allNames = new Set([...curMap.keys(), ...prevMap.keys()]);
+
+  const items = [];
+  allNames.forEach(name => {
+    const cur = curMap.get(name) || 0;
+    const prev = prevMap.get(name) || 0;
+    const diff = cur - prev;
+    if (cur === 0 && prev === 0) return;
+    const pct = prev > 0 ? Math.round((diff / prev) * 100) : null;
+    items.push({ name, cur, prev, diff, absDiff: Math.abs(diff), pct });
+  });
+
+  // Sort by biggest absolute nominal swing first
+  items.sort((a, b) => b.absDiff - a.absDiff || b.cur - a.cur);
+  const top = items.slice(0, 5);
+
+  if (!top.length) {
+    $('#movers').innerHTML = '<div class="empty">No category shifts recorded.</div>';
+    return;
+  }
+
+  const maxBar = Math.max(1, ...top.map(x => Math.max(x.cur, x.prev)));
+
+  $('#movers').innerHTML = top.map((it, idx) => {
+    const ik = getIkon('Pengeluaran', it.name, curData) || getIkon('Pengeluaran', it.name, prevData);
+    const avatar = ik ? esc(ik) : esc(it.name.charAt(0).toUpperCase());
+
+    let badgeCls = 'fl', badgeTxt = '0%', badgeSvg = '';
+    if (it.prev === 0 && it.cur > 0) {
+      badgeCls = 'nw';
+      badgeTxt = 'NEW';
+      badgeSvg = SPARK_SVG;
+    } else if (it.diff > 0) {
+      badgeCls = 'up';
+      badgeTxt = S.priv ? 'UP' : `+${it.pct}%`;
+      badgeSvg = UP_RIGHT_SVG;
+    } else if (it.diff < 0) {
+      badgeCls = 'dn';
+      badgeTxt = S.priv ? 'DOWN' : `${it.pct}%`;
+      badgeSvg = DOWN_RIGHT_SVG;
+    }
+
+    const barCol = it.prev === 0 && it.cur > 0 ? '#22B8CF' : it.diff > 0 ? '#E5738A' : it.diff < 0 ? '#38C695' : catCol(idx);
+    const barW = Math.max(6, Math.round((it.cur / maxBar) * 100));
+    const diffSign = it.diff > 0 ? '+' : it.diff < 0 ? '−' : '';
+    const diffStr = it.diff === 0 ? 'No change' : `${diffSign}${rp(Math.abs(it.diff))}`;
+
+    return `<div class="mv-row">
+      <i class="mv-ic">${avatar}</i>
+      <div class="mv-info">
+        <div class="mv-top"><b>${esc(it.name)}</b></div>
+        <div class="mv-sub"><span class="mv-cur">${rp(it.cur)}</span><span>· prev ${rp(it.prev)}</span></div>
+        <div class="mv-track"><i style="width:${it.cur ? barW : 0}%;background:${barCol}"></i></div>
+      </div>
+      <div class="mv-side">
+        <span class="mv-badge ${badgeCls}">${badgeSvg}${badgeTxt}</span>
+        <span class="mv-diff">${diffStr}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function renderSubTrends() {
+  const d = S.d; if (!d) return;
+  const reqId = ++subTrenReqId;
+  const ym = S.bulan;
+  const prevYm = shiftYm(ym, -1);
+  const curDaily = (d.harian && d.harian.Pengeluaran) || [];
+  let prevData = cget(prevYm);
+
+  if (S.tab === 'tren' && !window.Chart) {
+    loadChart().then(() => { if (reqId === subTrenReqId) renderSubTrends(); }).catch(() => {});
+  }
+
+  drawBurnChart(curDaily, prevData, ym);
+  renderCategoryMovers(d, prevData, prevYm, !prevData);
+
+  if (!prevData && S.tab === 'tren') {
+    try {
+      prevData = await ensureMonthData(prevYm);
+      if (reqId !== subTrenReqId || ym !== S.bulan) return;
+      drawBurnChart(curDaily, prevData, ym);
+      renderCategoryMovers(d, prevData, prevYm, false);
+    } catch (e) {
+      if (reqId !== subTrenReqId) return;
+      renderCategoryMovers(d, null, prevYm, false);
+    }
+  }
+}
+
 async function renderTren() {
   const d = S.d; if (!d) return;
   const reqId = ++trenReqId;
   const range = S.trange;
   const fmtMon = (ym, withYear) => new Date(ym.slice(0, 4), +ym.slice(5) - 1, 1)
     .toLocaleDateString('en-US', withYear ? { month: 'short', year: '2-digit' } : { month: 'short' });
+
+  // Render Cumulative Burn Rate & Category Movers
+  renderSubTrends();
 
   if (range === '1m') {
     $('#tren-title').textContent = 'Last 1 month';
