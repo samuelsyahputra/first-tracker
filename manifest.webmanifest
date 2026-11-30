@@ -1,6 +1,6 @@
 {
-  "name": "Expense Tracker",
-  "short_name": "Expense Tracker",
+  "name": "Tally",
+  "short_name": "Tally",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#08090C",
