@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#eaf4fb">
+<meta name="theme-color" content="#ddebf5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
@@ -21,24 +21,25 @@
 :root {
   color-scheme: light;
   /* 60% Primary: Ice Sky Light Neumorphic Canvas & Surfaces */
-  --bg: #eaf4fb;
-  --card: #eef6fc;
-  --well: #dfeef8;
-  --well-deep: #d6e8f5;
+  --bg: #ddebf5;
+  --card: linear-gradient(145deg, #e9f4fc 0%, #d8e7f3 100%);
+  --card-flat: #e2eff8;
+  --well: #d1e3f0;
+  --well-deep: #c6dceb;
 
   /* Light Neumorphism Dual Elevation Shadows */
-  --neu-out: 7px 7px 16px rgba(11, 74, 111, 0.12), -7px -7px 16px rgba(255, 255, 255, 0.94);
-  --neu-sm: 4px 4px 10px rgba(11, 74, 111, 0.11), -4px -4px 10px rgba(255, 255, 255, 0.92);
-  --neu-in: inset 4px 4px 9px rgba(11, 74, 111, 0.13), inset -4px -4px 9px rgba(255, 255, 255, 0.94);
-  --neu-in-sm: inset 2.5px 2.5px 6px rgba(11, 74, 111, 0.13), inset -2.5px -2.5px 6px rgba(255, 255, 255, 0.94);
-  --gb: rgba(255, 255, 255, 0.78);
-  --br: rgba(11, 74, 111, 0.10);
+  --neu-out: 8px 8px 18px rgba(11, 74, 111, 0.19), -8px -8px 18px rgba(255, 255, 255, 0.96);
+  --neu-sm: 4px 4px 10px rgba(11, 74, 111, 0.17), -4px -4px 10px rgba(255, 255, 255, 0.95);
+  --neu-in: inset 4px 4px 9px rgba(11, 74, 111, 0.20), inset -4px -4px 9px rgba(255, 255, 255, 0.95);
+  --neu-in-sm: inset 2.5px 2.5px 6px rgba(11, 74, 111, 0.19), inset -2.5px -2.5px 6px rgba(255, 255, 255, 0.94);
+  --gb: rgba(255, 255, 255, 0.48);
+  --br: rgba(11, 74, 111, 0.11);
 
   /* 30% Secondary: Deep Ocean Blue Structure & Typography */
   --sec: #0b4a6f;
   --sec-hi: #0f5b87;
   --sec-deep: #073652;
-  --sec-soft: #d7e9f6;
+  --sec-soft: #cce0ef;
   --tx: #0b4a6f;
   --mut: #3f6680;
   --dim: #527791;
@@ -52,7 +53,7 @@
   --ac-br: rgba(255, 107, 90, 0.48);
   --on: #ffffff;
 
-  /* Semantic & Chart Tokens (Calibrated for Light #eaf4fb) */
+  /* Semantic & Chart Tokens (Calibrated for Light Ice Sky) */
   --out: #c83248;
   --in: #0b7a5c;
   --ch-out: #d94862;
@@ -85,8 +86,8 @@ body::before {
   z-index: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(60% 42% at 12% 0%, rgba(255, 255, 255, 0.72), transparent 70%),
-    radial-gradient(58% 45% at 90% 18%, rgba(11, 74, 111, 0.045), transparent 72%),
+    radial-gradient(60% 42% at 12% 0%, rgba(255, 255, 255, 0.34), transparent 70%),
+    radial-gradient(58% 45% at 90% 18%, rgba(11, 74, 111, 0.05), transparent 72%),
     radial-gradient(50% 40% at 85% 92%, rgba(255, 107, 90, 0.045), transparent 70%);
 }
 
@@ -157,11 +158,11 @@ header {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: rgba(234, 244, 251, 0.88);
+  background: rgba(221, 235, 245, 0.86);
   backdrop-filter: blur(18px) saturate(135%);
   -webkit-backdrop-filter: blur(18px) saturate(135%);
-  border-bottom: 1px solid rgba(11, 74, 111, 0.08);
-  box-shadow: 0 6px 18px -6px rgba(11, 74, 111, 0.12);
+  border-bottom: 1px solid rgba(11, 74, 111, 0.09);
+  box-shadow: 0 6px 18px -6px rgba(11, 74, 111, 0.14);
   padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
 }
 
@@ -179,7 +180,7 @@ header {
   padding: 9px 12px;
   font-weight: 600;
   border-radius: 13px;
-  background: var(--card);
+  background-color: var(--card-flat);
   border: 1px solid var(--gb);
   box-shadow: var(--neu-sm);
   color: var(--sec);
@@ -970,7 +971,7 @@ input, select {
   transition: border-color .18s ease, box-shadow .18s ease;
 }
 input::placeholder { color: var(--dim); }
-option { background: #eaf4fb; color: #0b4a6f; }
+option { background: #ddebf5; color: #0b4a6f; }
 
 input:focus, select:focus, button:focus-visible {
   outline: none;
@@ -1520,7 +1521,7 @@ const short = v => v >= 1e6 ? (v / 1e6).toFixed(v % 1e6 ? 1 : 0) + 'M' : v >= 1e
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 
-/* Multi-Category Palette (Calibrated for Light Ice Sky #eaf4fb & Ocean Blue Hero) */
+/* Multi-Category Palette (Calibrated for Light Ice Sky & Ocean Blue Hero) */
 const CAT_PAL = [
   '#1D78B4', // Cerulean Blue
   '#4F46E5', // Royal Indigo
@@ -1904,7 +1905,7 @@ const loadD3 = () => window.d3 ? Promise.resolve() : d3P || (d3P = new Promise((
 
 /* Donut (D3) inside Neumorphic Ring with Floating Ocean Tooltip */
 let donutSig = '';
-const arcR = (r, o) => d3.arc().innerRadius(68).outerRadius(r).cornerRadius(4)(o);
+const arcR = (r, o) => d3.arc().innerRadius(67).outerRadius(r).cornerRadius(4)(o);
 function donutCenter() {
   const t = S.ctipe, k = S.d.kat[t], tot = k.reduce((a, x) => a + x[1], 0) || 1, s = k[S.sk];
   $('#c1-center').innerHTML = !k.length ? '' : s
@@ -1916,7 +1917,7 @@ function pickSlice(j) {
   if (!$('#donut svg')) return;
   S.sk = S.sk === j ? -1 : j; syncSel();
   d3.selectAll('#donut path').transition().duration(280).ease(d3.easeCubicOut)
-    .attrTween('d', function (x, i) { const to = i === S.sk ? 105 : 96, f = d3.interpolate(this._r || 96, to); this._r = to; return u => arcR(f(u), x); });
+    .attrTween('d', function (x, i) { const to = i === S.sk ? 105 : 99, f = d3.interpolate(this._r || 99, to); this._r = to; return u => arcR(f(u), x); });
 }
 function drawDonut(k, t) {
   const sig = t + JSON.stringify(k), same = sig === donutSig && $('#donut svg');
@@ -1926,7 +1927,7 @@ function drawDonut(k, t) {
   const root = d3.select('#donut'); root.selectAll('*').remove();
   if (!k.length) return;
   const tot = k.reduce((a, x) => a + x[1], 0) || 1;
-  root.append('svg').attr('viewBox', '-115 -115 230 230')
+  root.append('svg').attr('viewBox', '-110 -110 220 220')
     .selectAll('path').data(d3.pie().sort(null).padAngle(.02).value(x => x[1])(k)).join('path')
     .attr('fill', (x, i) => catCol(i)).style('cursor', 'pointer')
     .on('pointermove', (e, x) => {
@@ -1939,7 +1940,7 @@ function drawDonut(k, t) {
     .on('pointerleave', hideTip)
     .on('click', (e, x) => pickSlice(x.index))
     .transition().duration(650).ease(d3.easeCubicOut)
-    .attrTween('d', x => { const f = d3.interpolate(x.startAngle, x.endAngle); return u => arcR(96, { startAngle: x.startAngle, endAngle: f(u), padAngle: x.padAngle }); });
+    .attrTween('d', x => { const f = d3.interpolate(x.startAngle, x.endAngle); return u => arcR(99, { startAngle: x.startAngle, endAngle: f(u), padAngle: x.padAngle }); });
 }
 $('#leg').onclick = e => { const r = e.target.closest('.lg'); if (r) pickSlice(+r.dataset.j); };
 
