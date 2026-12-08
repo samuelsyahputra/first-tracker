@@ -149,7 +149,7 @@ h1, h2, .sh b { letter-spacing: -0.02em; }
   animation-delay: calc(var(--st, 0) * 32ms);
 }
 .month-pop {
-  animation: fadeRise .28s var(--ease-out) both;
+  animation: fadeRise .28s var(--ease-out) backwards;
 }
 
 /* Sticky Neumorphic Header */
@@ -540,23 +540,39 @@ section > h2 {
 /* Charts & Reports */
 .cv { position: relative; height: 215px; }
 .cv-burn { height: 195px; }
-.cv-donut { height: 236px; display: grid; place-items: center; }
+.cv-donut {
+  height: 236px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .cv-donut::before {
   content: "";
   position: absolute;
-  width: 214px;
-  height: 214px;
+  width: 220px;
+  height: 220px;
   border-radius: 50%;
   background: var(--well);
   box-shadow: var(--neu-in);
   pointer-events: none;
 }
-#donut { position: relative; z-index: 1; }
+#donut {
+  position: relative;
+  z-index: 1;
+  width: 220px;
+  height: 220px;
+  flex: none;
+}
+#donut svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .donut-center {
   position: absolute;
   z-index: 2;
-  width: 126px;
-  height: 126px;
+  width: 118px;
+  height: 118px;
   border-radius: 50%;
   background: var(--card);
   box-shadow: var(--neu-sm);
@@ -567,20 +583,24 @@ section > h2 {
   justify-content: center;
   pointer-events: none;
   text-align: center;
-  padding: 0 10px;
+  padding: 0 8px;
   transition: opacity .2s ease;
 }
 .donut-center small {
-  font-size: 10.5px;
+  font-size: 10px;
   color: var(--mut);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .04em;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .donut-center b {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--sec);
   line-height: 1.25;
@@ -590,6 +610,7 @@ section > h2 {
 .donut-center .pct {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
+  font-size: 11px;
   color: var(--ac-tx);
   margin-top: 2px;
 }
@@ -1204,8 +1225,6 @@ input:focus, select:focus, button:focus-visible {
   font-size: 12.5px;
   font-weight: 700;
 }
-
-#donut, #donut svg { display: block; width: 100%; height: 100%; }
 
 /* Calendar */
 .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
