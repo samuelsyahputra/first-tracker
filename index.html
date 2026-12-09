@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com;">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -148,19 +148,17 @@ h1, h2, .sh b { letter-spacing: -0.02em; }
 @keyframes lgPulse {
   0% {
     box-shadow:
-      0 0 0 0 rgba(255, 255, 255, 0.35),
-      0 14px 32px rgba(0, 0, 0, 0.68),
-      inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.60),
-      inset -1.5px -1.5px 3.5px rgba(255, 255, 255, 0.25),
-      inset 0 -6px 14px rgba(0, 0, 0, 0.22);
+      0 0 0 0 rgba(255, 255, 255, 0.42),
+      inset 2px 2px 4px rgba(255, 255, 255, 0.7),
+      inset -2px -2px 6px rgba(0, 0, 0, 0.08),
+      0 8px 24px rgba(0, 0, 0, 0.12);
   }
   100% {
     box-shadow:
       0 0 0 16px rgba(255, 255, 255, 0),
-      0 14px 32px rgba(0, 0, 0, 0.68),
-      inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.60),
-      inset -1.5px -1.5px 3.5px rgba(255, 255, 255, 0.25),
-      inset 0 -6px 14px rgba(0, 0, 0, 0.22);
+      inset 2px 2px 4px rgba(255, 255, 255, 0.7),
+      inset -2px -2px 6px rgba(0, 0, 0, 0.08),
+      0 8px 24px rgba(0, 0, 0, 0.12);
   }
 }
 @keyframes lgIconSwap {
@@ -973,7 +971,7 @@ section > h2 {
   color: var(--mut);
 }
 
-/* Floating 3-Button Liquid Glass Control Bar (Dark Mode) */
+/* Floating 3-Button Pure CSS Liquid Glass Control Bar */
 .liquid-glass-bar {
   position: fixed;
   left: 50%;
@@ -988,24 +986,65 @@ section > h2 {
 .liquid-glass-btn {
   position: relative;
   padding: 0;
-  border-radius: 9999px;
+  overflow: hidden;
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.95);
+  color: #000000;
   cursor: pointer;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background:
-    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.17) 0%, transparent 44%),
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.07) 52%, rgba(255, 255, 255, 0.27) 90%, rgba(255, 255, 255, 0.43) 100%);
+  /* 1. Dasar kaca */
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(3px) saturate(160%);
+  backdrop-filter: blur(3px) saturate(160%);
+  /* 4. Ketebalan */
   box-shadow:
-    0 14px 32px rgba(0, 0, 0, 0.68),
-    inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.60),
-    inset -1.5px -1.5px 3.5px rgba(255, 255, 255, 0.25),
-    inset 0 -6px 14px rgba(0, 0, 0, 0.22);
-  -webkit-backdrop-filter: blur(1.5px) brightness(1.14) saturate(130%);
-  backdrop-filter: blur(1.5px) brightness(1.14) saturate(130%);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease, border-color 0.2s ease;
+    inset 2px 2px 4px rgba(255, 255, 255, 0.7),
+    inset -2px -2px 6px rgba(0, 0, 0, 0.08),
+    0 8px 24px rgba(0, 0, 0, 0.12);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+}
+
+/* 2. Ilusi pembiasan tepi + cincin pembias arah berlawanan */
+.liquid-glass-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 1.5px;
+  border: 1.5px solid transparent;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0) 52%, rgba(255, 255, 255, 0.24) 76%, rgba(255, 255, 255, 0.72) 92%, rgba(255, 255, 255, 0.96) 100%) padding-box,
+    linear-gradient(315deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, 0) 58%, rgba(255, 255, 255, 0.32) 100%) padding-box,
+    conic-gradient(from 315deg at 50% 50%, rgba(255, 255, 255, 0.95) 0deg, rgba(145, 230, 255, 0.42) 70deg, rgba(255, 255, 255, 0.12) 145deg, rgba(255, 255, 255, 0.88) 215deg, rgba(255, 195, 175, 0.38) 290deg, rgba(255, 255, 255, 0.95) 360deg) border-box;
+  background-clip: padding-box, padding-box, border-box;
+  background-origin: padding-box, padding-box, border-box;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 3. Specular highlight melengkung atas-kiri & pantulan redup bawah-kanan */
+.liquid-glass-btn::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  background:
+    radial-gradient(82% 54% at 28% 15%, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.32) 42%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(66% 44% at 75% 87%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.06) 46%, rgba(255, 255, 255, 0) 72%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.14) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 5. Ikon solid hitam tebal di tengah, tanpa glow */
+.liquid-glass-btn svg {
+  position: relative;
+  z-index: 2;
+  color: #000000;
+  filter: none;
 }
 
 .liquid-glass-btn--sm { width: 58px; height: 58px; }
@@ -1013,17 +1052,7 @@ section > h2 {
 .liquid-glass-btn:hover { transform: translateY(-2px) scale(1.035); }
 .liquid-glass-btn:active:not(:disabled) { transform: scale(0.92); }
 
-.liquid-glass-btn--sm.has-lens {
-  backdrop-filter: url(#liquid-glass-lens-sm) blur(1.5px) brightness(1.14) saturate(130%);
-}
-.liquid-glass-btn--lg.has-lens {
-  backdrop-filter: url(#liquid-glass-lens-lg) blur(1.5px) brightness(1.14) saturate(130%);
-}
-
-/* Home Button Active State & + Button Rotation (No Active Indicator on Grid Button) */
-#nav-home.on {
-  color: var(--ac-tx);
-}
+/* Animasi Micro-Interaction Tombol */
 #nav-home.pop svg {
   animation: navPop 0.34s var(--ease-spring);
 }
@@ -1061,6 +1090,7 @@ section > h2 {
 
 .liquid-glass-pill {
   position: relative;
+  overflow: hidden;
   border-radius: 9999px;
   padding: 11px 18px 11px 14px;
   display: inline-flex;
@@ -1068,32 +1098,60 @@ section > h2 {
   gap: 10px;
   white-space: nowrap;
   font-size: 13.5px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background:
-    radial-gradient(circle at 26% 24%, rgba(255, 255, 255, 0.18) 0%, transparent 48%),
-    radial-gradient(circle at 50% 50%, rgba(16, 20, 30, 0.56) 0%, rgba(16, 20, 30, 0.52) 56%, rgba(255, 255, 255, 0.24) 92%, rgba(255, 255, 255, 0.38) 100%);
+  font-weight: 700;
+  color: #000000;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(3px) saturate(160%);
+  backdrop-filter: blur(3px) saturate(160%);
   box-shadow:
-    0 14px 30px rgba(0, 0, 0, 0.72),
-    inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.55),
-    inset -1.5px -1.5px 3.5px rgba(255, 255, 255, 0.22),
-    inset 0 -6px 14px rgba(0, 0, 0, 0.28);
-  -webkit-backdrop-filter: blur(10px) brightness(1.14) saturate(135%);
-  backdrop-filter: blur(10px) brightness(1.14) saturate(135%);
+    inset 2px 2px 4px rgba(255, 255, 255, 0.7),
+    inset -2px -2px 6px rgba(0, 0, 0, 0.08),
+    0 8px 24px rgba(0, 0, 0, 0.12);
   opacity: 0;
   transform-origin: right bottom;
   transform: translate3d(0, calc((2 - var(--i, 0)) * 16px + 20px), 0) scale(0.72);
   transition:
     transform 0.34s var(--ease-spring),
     opacity 0.2s ease,
-    color 0.18s ease,
-    border-color 0.18s ease;
+    background 0.18s ease;
   transition-delay: calc(var(--i, 0) * 24ms);
 }
 
-.liquid-glass-pill.has-lens {
-  backdrop-filter: url(#liquid-glass-lens-sm) blur(8px) brightness(1.14) saturate(135%);
+.liquid-glass-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px solid transparent;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0) 48%, rgba(255, 255, 255, 0.26) 76%, rgba(255, 255, 255, 0.75) 94%, rgba(255, 255, 255, 0.96) 100%) padding-box,
+    linear-gradient(315deg, rgba(255, 255, 255, 0.9) 0%, rgba(145, 230, 255, 0.4) 35%, rgba(255, 255, 255, 0.15) 65%, rgba(255, 255, 255, 0.85) 100%) border-box;
+  background-clip: padding-box, border-box;
+  background-origin: padding-box, border-box;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.liquid-glass-pill::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 9999px;
+  background:
+    radial-gradient(85% 60% at 22% 14%, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.28) 45%, rgba(255, 255, 255, 0) 74%),
+    radial-gradient(70% 50% at 80% 88%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 72%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.liquid-glass-pill svg,
+.liquid-glass-pill span {
+  position: relative;
+  z-index: 2;
+  color: #000000;
+  filter: none;
 }
 
 .liquid-glass-pill svg {
@@ -1102,14 +1160,13 @@ section > h2 {
   flex: none;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.95;
+  stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .liquid-glass-pill.on {
-  color: var(--ac-tx);
-  border-color: rgba(255, 123, 99, 0.48);
+  background: rgba(255, 255, 255, 0.28);
 }
 
 .grid-popup.open .liquid-glass-pill {
@@ -1610,22 +1667,6 @@ input:focus, select:focus, button:focus-visible {
 </style>
 </head>
 <body>
-<!-- Convex Lens SVG Filters for Liquid Glass -->
-<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
-  <defs>
-    <filter id="liquid-glass-lens-sm" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feImage id="lensMapSm" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" />
-      <feDisplacementMap in="SourceGraphic" in2="map" scale="10" xChannelSelector="R" yChannelSelector="G" result="disp" />
-      <feGaussianBlur in="disp" stdDeviation="0.25" />
-    </filter>
-    <filter id="liquid-glass-lens-lg" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feImage id="lensMapLg" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" />
-      <feDisplacementMap in="SourceGraphic" in2="map" scale="13" xChannelSelector="R" yChannelSelector="G" result="disp" />
-      <feGaussianBlur in="disp" stdDeviation="0.3" />
-    </filter>
-  </defs>
-</svg>
-
 <div id="loader" aria-hidden="true"></div>
 
 <div id="p-setup" class="hide">
@@ -1739,20 +1780,19 @@ input:focus, select:focus, button:focus-visible {
     </section>
   </main>
 
-  <!-- Floating 3-Button Liquid Glass Control Bar -->
+  <!-- Floating 3-Button Pure CSS Liquid Glass Control Bar -->
   <nav class="liquid-glass-bar" aria-label="Main navigation">
     <!-- Left (58px): Home -->
     <button type="button" id="nav-home" data-t="home" class="liquid-glass-btn liquid-glass-btn--sm on" aria-label="Home">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
-        <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M11.26 2.68a1.2 1.2 0 0 1 1.48 0l8 6.22c.32.25.51.63.51 1.03V19.6a1.4 1.4 0 0 1-1.4 1.4h-4.75a1.1 1.1 0 0 1-1.1-1.1v-5.1a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v5.1a1.1 1.1 0 0 1-1.1 1.1H4.15a1.4 1.4 0 0 1-1.4-1.4V9.93c0-.4.19-.78.51-1.03l8-6.22Z"/>
       </svg>
     </button>
 
     <!-- Center Primary (74px): Add Transaction (+) -->
     <button type="button" id="add" class="liquid-glass-btn liquid-glass-btn--lg" aria-label="Add transaction">
       <svg width="31" height="31" viewBox="0 0 32 32" fill="none">
-        <path d="M16 6.75V25.25M6.75 16H25.25" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M16 6.75V25.25M6.75 16H25.25" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
       </svg>
     </button>
 
@@ -1760,7 +1800,7 @@ input:focus, select:focus, button:focus-visible {
     <div class="grid-menu-wrap" id="grid-wrap">
       <div class="grid-popup" id="grid-popup" role="menu" aria-hidden="true">
         <button type="button" class="liquid-glass-pill" style="--i:0" data-t="list" role="menuitem">
-          <svg viewBox="0 0 24 24"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M3.5 12h.01"/><path d="M3.5 18h.01"/><path d="M3.5 6h.01"/><path d="M8.5 12h12"/><path d="M8.5 18h12"/><path d="M8.5 6h12"/></svg>
           <span>Transactions</span>
         </button>
         <button type="button" class="liquid-glass-pill" style="--i:1" data-t="rep" role="menuitem">
@@ -1865,41 +1905,6 @@ const shiftYm = (ym, n) => {
 const fdate = t => { const [y, m, d] = t.split('-'); return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' }); };
 let S = { tab: 'home', tipe: 'Pengeluaran', kat: null, baru: false, ikon: '', ctipe: 'Pengeluaran', trange: '3m', f: 'all', fd: '', fk: '', sel: null, sk: -1, priv: (() => { try { return localStorage.getItem('trk_priv') === '1'; } catch (e) { return false; } })(), bulan: today().slice(0, 7), d: null }, ch = {};
 let trenReqId = 0, subTrenReqId = 0;
-
-/* Liquid Glass Convex Lens 256x256 Map Generator */
-(function initLiquidGlass() {
-  const sm = document.getElementById('lensMapSm'), lg = document.getElementById('lensMapLg');
-  if (!sm || !lg) return;
-  const size = 256, half = 128, c = document.createElement('canvas');
-  c.width = c.height = size;
-  const ctx = c.getContext('2d'), img = ctx.createImageData(size, size), d = img.data;
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const nx = (x + 0.5 - half) / half, ny = (y + 0.5 - half) / half, r = Math.hypot(nx, ny);
-      let dx = 0, dy = 0;
-      if (r > 0.50 && r < 0.99) {
-        const t = (r - 0.50) / 0.49;
-        const s = Math.pow(t, 2.35) * (1 - Math.pow(t, 10) * 0.25);
-        dx = -(nx / r) * s;
-        dy = -(ny / r) * s;
-      }
-      const i = (y * size + x) * 4;
-      d[i] = Math.round(128 + dx * 127);
-      d[i + 1] = Math.round(128 + dy * 127);
-      d[i + 2] = 128;
-      d[i + 3] = 255;
-    }
-  }
-  ctx.putImageData(img, 0, 0);
-  const url = c.toDataURL();
-  sm.setAttribute('href', url);
-  lg.setAttribute('href', url);
-
-  const isChromium = /Chrome|Chromium|Edg|OPR|Brave/i.test(navigator.userAgent);
-  if (isChromium && window.CSS && CSS.supports('backdrop-filter', 'url(#liquid-glass-lens-lg)')) {
-    document.querySelectorAll('.liquid-glass-btn, .liquid-glass-pill').forEach(b => b.classList.add('has-lens'));
-  }
-})();
 
 /* Motion & Micro-Interaction Helpers */
 const TAB_ORDER = ['home', 'list', 'rep', 'tren'];
@@ -2111,10 +2116,10 @@ function seg(id, cb) {
 /* Grid Button Dynamic Icons & Animated Pop-up Logic */
 const GRID_ICONS = {
   grid: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="3.5" y="3.5" width="7.4" height="7.4" rx="2.1"/><rect x="13.1" y="3.5" width="7.4" height="7.4" rx="2.1"/><rect x="3.5" y="13.1" width="7.4" height="7.4" rx="2.1"/><rect x="13.1" y="13.1" width="7.4" height="7.4" rx="2.1"/></svg>',
-  close: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
-  list: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></svg>',
-  rep: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg>',
-  tren: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>'
+  close: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+  list: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h.01"/><path d="M3.5 18h.01"/><path d="M3.5 6h.01"/><path d="M8.5 12h12"/><path d="M8.5 18h12"/><path d="M8.5 6h12"/></svg>',
+  rep: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg>',
+  tren: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>'
 };
 
 let gridOpen = false;
