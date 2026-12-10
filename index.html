@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com;">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -971,7 +971,7 @@ section > h2 {
   color: var(--mut);
 }
 
-/* Floating 3-Button Pure CSS Liquid Glass Control Bar */
+/* Floating 3-Button Surface-Contact Dome Liquid Glass Control Bar */
 .liquid-glass-bar {
   position: fixed;
   left: 50%;
@@ -991,66 +991,62 @@ section > h2 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #000000;
+  color: var(--tx);
   cursor: pointer;
-  /* 1. Dasar kaca */
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.22); /* Fallback dasar */
   border: 1px solid rgba(255, 255, 255, 0.5);
-  -webkit-backdrop-filter: blur(3px) saturate(160%);
-  backdrop-filter: blur(3px) saturate(160%);
-  /* 4. Ketebalan */
   box-shadow:
     inset 2px 2px 4px rgba(255, 255, 255, 0.7),
     inset -2px -2px 6px rgba(0, 0, 0, 0.08),
     0 8px 24px rgba(0, 0, 0, 0.12);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-/* 2. Ilusi pembiasan tepi + cincin pembias arah berlawanan */
-.liquid-glass-btn::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  padding: 1.5px;
-  border: 1.5px solid transparent;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0) 52%, rgba(255, 255, 255, 0.24) 76%, rgba(255, 255, 255, 0.72) 92%, rgba(255, 255, 255, 0.96) 100%) padding-box,
-    linear-gradient(315deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, 0) 58%, rgba(255, 255, 255, 0.32) 100%) padding-box,
-    conic-gradient(from 315deg at 50% 50%, rgba(255, 255, 255, 0.95) 0deg, rgba(145, 230, 255, 0.42) 70deg, rgba(255, 255, 255, 0.12) 145deg, rgba(255, 255, 255, 0.88) 215deg, rgba(255, 195, 175, 0.38) 290deg, rgba(255, 255, 255, 0.95) 360deg) border-box;
-  background-clip: padding-box, padding-box, border-box;
-  background-origin: padding-box, padding-box, border-box;
-  mix-blend-mode: overlay;
-  pointer-events: none;
-  z-index: 1;
+@supports ((backdrop-filter: blur(3px)) or (-webkit-backdrop-filter: blur(3px))) {
+  .liquid-glass-btn {
+    background: rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(2px) saturate(160%);
+    backdrop-filter: blur(2px) saturate(160%);
+  }
 }
 
-/* 3. Specular highlight melengkung atas-kiri & pantulan redup bawah-kanan */
-.liquid-glass-btn::after {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  border-radius: 50%;
-  background:
-    radial-gradient(82% 54% at 28% 15%, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.32) 42%, rgba(255, 255, 255, 0) 70%),
-    radial-gradient(66% 44% at 75% 87%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.06) 46%, rgba(255, 255, 255, 0) 72%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.14) 100%);
-  pointer-events: none;
-  z-index: 1;
+@supports (backdrop-filter: blur(3px) saturate(160%) url(#lens-distortion)) {
+  html.supports-svg-backdrop .liquid-glass-btn {
+    backdrop-filter: blur(2px) saturate(160%) url(#lens-distortion);
+  }
 }
 
-/* 5. Ikon solid hitam tebal di tengah, tanpa glow */
+.liquid-glass-btn.on {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.76);
+}
+
 .liquid-glass-btn svg {
   position: relative;
   z-index: 2;
-  color: #000000;
-  filter: none;
+  color: currentColor;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.42));
 }
 
 .liquid-glass-btn--sm { width: 58px; height: 58px; }
 .liquid-glass-btn--lg { width: 74px; height: 74px; }
 .liquid-glass-btn:hover { transform: translateY(-2px) scale(1.035); }
 .liquid-glass-btn:active:not(:disabled) { transform: scale(0.92); }
+
+.liquid-glass-btn:focus-visible,
+.liquid-glass-pill:focus-visible {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.24),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.7),
+    inset -2px -2px 6px rgba(0, 0, 0, 0.08),
+    0 8px 24px rgba(0, 0, 0, 0.12);
+}
 
 /* Animasi Micro-Interaction Tombol */
 #nav-home.pop svg {
@@ -1099,11 +1095,9 @@ section > h2 {
   white-space: nowrap;
   font-size: 13.5px;
   font-weight: 700;
-  color: #000000;
-  background: rgba(255, 255, 255, 0.14);
+  color: var(--tx);
+  background: rgba(255, 255, 255, 0.22); /* Fallback dasar */
   border: 1px solid rgba(255, 255, 255, 0.5);
-  -webkit-backdrop-filter: blur(3px) saturate(160%);
-  backdrop-filter: blur(3px) saturate(160%);
   box-shadow:
     inset 2px 2px 4px rgba(255, 255, 255, 0.7),
     inset -2px -2px 6px rgba(0, 0, 0, 0.08),
@@ -1114,44 +1108,34 @@ section > h2 {
   transition:
     transform 0.34s var(--ease-spring),
     opacity 0.2s ease,
-    background 0.18s ease;
+    background 0.18s ease,
+    border-color 0.18s ease;
   transition-delay: calc(var(--i, 0) * 24ms);
 }
 
-.liquid-glass-pill::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  border: 1.5px solid transparent;
-  background:
-    radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0) 48%, rgba(255, 255, 255, 0.26) 76%, rgba(255, 255, 255, 0.75) 94%, rgba(255, 255, 255, 0.96) 100%) padding-box,
-    linear-gradient(315deg, rgba(255, 255, 255, 0.9) 0%, rgba(145, 230, 255, 0.4) 35%, rgba(255, 255, 255, 0.15) 65%, rgba(255, 255, 255, 0.85) 100%) border-box;
-  background-clip: padding-box, border-box;
-  background-origin: padding-box, border-box;
-  mix-blend-mode: overlay;
-  pointer-events: none;
-  z-index: 1;
+@supports ((backdrop-filter: blur(3px)) or (-webkit-backdrop-filter: blur(3px))) {
+  .liquid-glass-pill {
+    background: rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(2px) saturate(160%);
+    backdrop-filter: blur(2px) saturate(160%);
+  }
 }
 
-.liquid-glass-pill::after {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  border-radius: 9999px;
-  background:
-    radial-gradient(85% 60% at 22% 14%, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.28) 45%, rgba(255, 255, 255, 0) 74%),
-    radial-gradient(70% 50% at 80% 88%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 72%);
-  pointer-events: none;
-  z-index: 1;
+@supports (backdrop-filter: blur(3px) saturate(160%) url(#lens-distortion-pill)) {
+  html.supports-svg-backdrop .liquid-glass-pill {
+    backdrop-filter: blur(2px) saturate(160%) url(#lens-distortion-pill);
+  }
 }
 
 .liquid-glass-pill svg,
 .liquid-glass-pill span {
   position: relative;
   z-index: 2;
-  color: #000000;
-  filter: none;
+  color: currentColor;
+}
+
+.liquid-glass-pill span {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
 .liquid-glass-pill svg {
@@ -1160,13 +1144,16 @@ section > h2 {
   flex: none;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.5;
+  stroke-width: 2.35;
   stroke-linecap: round;
   stroke-linejoin: round;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.42));
 }
 
 .liquid-glass-pill.on {
-  background: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.78);
 }
 
 .grid-popup.open .liquid-glass-pill {
@@ -1667,6 +1654,28 @@ input:focus, select:focus, button:focus-visible {
 </style>
 </head>
 <body>
+<!-- SVG Filter Kubah Kaca Menempel (WAJIB color-interpolation-filters="sRGB") -->
+<svg width="0" height="0" aria-hidden="true" style="position:fixed;top:0;left:0;pointer-events:none;opacity:0;">
+  <defs>
+    <!-- Filter 1:1 untuk Tombol Bulat (.liquid-glass-btn) -->
+    <filter id="lens-distortion" x="0" y="0" width="1" height="1"
+            filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox"
+            color-interpolation-filters="sRGB">
+      <feImage id="lens-feimage" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="dispMap" />
+      <feDisplacementMap id="lens-disp" in="SourceGraphic" in2="dispMap"
+                         scale="0.1916" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <!-- Filter Kapsul untuk Sub-Menu Tab (.liquid-glass-pill) -->
+    <filter id="lens-distortion-pill" x="0" y="0" width="1" height="1"
+            filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox"
+            color-interpolation-filters="sRGB">
+      <feImage id="lens-feimage-pill" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="dispMapPill" />
+      <feDisplacementMap id="lens-disp-pill" in="SourceGraphic" in2="dispMapPill"
+                         scale="0.1916" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+</svg>
+
 <div id="loader" aria-hidden="true"></div>
 
 <div id="p-setup" class="hide">
@@ -1780,7 +1789,7 @@ input:focus, select:focus, button:focus-visible {
     </section>
   </main>
 
-  <!-- Floating 3-Button Pure CSS Liquid Glass Control Bar -->
+  <!-- Floating 3-Button Surface-Contact Dome Liquid Glass Control Bar -->
   <nav class="liquid-glass-bar" aria-label="Main navigation">
     <!-- Left (58px): Home -->
     <button type="button" id="nav-home" data-t="home" class="liquid-glass-btn liquid-glass-btn--sm on" aria-label="Home">
@@ -1861,6 +1870,85 @@ input:focus, select:focus, button:focus-visible {
 <div id="toast"></div>
 
 <script>
+(function initSurfaceContactDome() {
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isChromium = /Chrome|Chromium|Edg|OPR|Brave/i.test(navigator.userAgent) && !isIOS;
+  if (isChromium && CSS.supports('backdrop-filter', 'blur(3px) saturate(160%) url(#lens-distortion)')) {
+    document.documentElement.classList.add('supports-svg-backdrop');
+  }
+
+  const S = 512, N = 1024, H = 0.990, k = 2.5, alpha = 0.60, n = 1.33;
+  const dLUT = new Float64Array(N + 1);
+  let maxD = 0;
+  for (let i = 1; i < N; i++) {
+    const r = i / N, base = 1 - Math.pow(r, k);
+    const h = H * Math.pow(base, alpha);
+    const m = H * alpha * k * Math.pow(r, k - 1) * Math.pow(base, alpha - 1);
+    const ti = Math.atan(m), tt = Math.asin(Math.min(0.9999, Math.sin(ti) / n));
+    dLUT[i] = h * Math.tan(Math.max(0, ti - tt));
+    if (dLUT[i] > maxD) maxD = dLUT[i];
+  }
+  const scale = Math.max(0.005, 2.04 * (0.5 * maxD));
+
+  // 1. Peta Refraksi Tombol Bulat (.liquid-glass-btn, 512x512)
+  const cv = document.createElement('canvas'); cv.width = cv.height = S;
+  const ctx = cv.getContext('2d'), img = ctx.createImageData(S, S), d = img.data;
+  let seed = 133742;
+  for (let y = 0; y < S; y++) {
+    const v = ((y + 0.5) / S) * 2 - 1;
+    for (let x = 0; x < S; x++) {
+      const u = ((x + 0.5) / S) * 2 - 1, r2 = u * u + v * v, idx = (y * S + x) * 4;
+      if (r2 >= 1 || r2 < 1e-10) { d[idx] = d[idx+1] = d[idx+2] = 128; d[idx+3] = 255; continue; }
+      const r = Math.sqrt(r2), p = r * N, i0 = p | 0;
+      const delta = dLUT[i0] + (p - i0) * (dLUT[Math.min(N, i0 + 1)] - dLUT[i0]);
+      const fac = -0.5 * (delta / r) / scale;
+      seed = (seed * 1664525 + 1013904223) >>> 0; const r1 = (seed & 65535) / 65535;
+      seed = (seed * 1664525 + 1013904223) >>> 0; const r2d = (seed & 65535) / 65535;
+      const dither = (r1 - r2d) * 0.45;
+      d[idx]   = Math.max(1, Math.min(254, Math.round(128 + 255 * fac * u + dither)));
+      d[idx+1] = Math.max(1, Math.min(254, Math.round(128 + 255 * fac * v - dither)));
+      d[idx+2] = 128; d[idx+3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  const feImg = document.getElementById('lens-feimage');
+  const feDisp = document.getElementById('lens-disp');
+  if (feImg && feDisp) {
+    feImg.setAttribute('href', cv.toDataURL('image/png'));
+    feDisp.setAttribute('scale', scale.toFixed(4));
+  }
+
+  // 2. Peta Refraksi Kapsul Sub-Menu (.liquid-glass-pill, 384x128, rasio 3:1)
+  const PW = 384, PH = 128, A = 3.0;
+  const pcv = document.createElement('canvas'); pcv.width = PW; pcv.height = PH;
+  const pctx = pcv.getContext('2d'), pimg = pctx.createImageData(PW, PH), pd = pimg.data;
+  for (let y = 0; y < PH; y++) {
+    const py = ((y + 0.5) / PH) * 2 - 1;
+    for (let x = 0; x < PW; x++) {
+      const px = (((x + 0.5) / PW) * 2 - 1) * A;
+      const cx = Math.max(-(A - 1), Math.min(A - 1, px));
+      const nx = px - cx, ny = py, r2 = nx * nx + ny * ny, idx = (y * PW + x) * 4;
+      if (r2 >= 1 || r2 < 1e-10) { pd[idx] = pd[idx+1] = pd[idx+2] = 128; pd[idx+3] = 255; continue; }
+      const r = Math.sqrt(r2), p = r * N, i0 = p | 0;
+      const delta = dLUT[i0] + (p - i0) * (dLUT[Math.min(N, i0 + 1)] - dLUT[i0]);
+      const fac = -0.5 * (delta / r) / scale;
+      seed = (seed * 1664525 + 1013904223) >>> 0; const r1 = (seed & 65535) / 65535;
+      seed = (seed * 1664525 + 1013904223) >>> 0; const r2d = (seed & 65535) / 65535;
+      const dither = (r1 - r2d) * 0.45;
+      pd[idx]   = Math.max(1, Math.min(254, Math.round(128 + 255 * (fac / A) * nx + dither)));
+      pd[idx+1] = Math.max(1, Math.min(254, Math.round(128 + 255 * fac * ny - dither)));
+      pd[idx+2] = 128; pd[idx+3] = 255;
+    }
+  }
+  pctx.putImageData(pimg, 0, 0);
+  const feImgPill = document.getElementById('lens-feimage-pill');
+  const feDispPill = document.getElementById('lens-disp-pill');
+  if (feImgPill && feDispPill) {
+    feImgPill.setAttribute('href', pcv.toDataURL('image/png'));
+    feDispPill.setAttribute('scale', scale.toFixed(4));
+  }
+})();
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW failed:', err));
