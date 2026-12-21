@@ -1482,57 +1482,226 @@ input:focus, select:focus {
   animation: delShake .28s ease;
 }
 
-/* [4D] Filter Bar in Transactions Tab */
-.flt2 { display: flex; gap: 8px; margin: 8px 0 4px; }
-.flt2 .csel,
-.flt2 select {
+/* [4D] Search Bar & Sliders Filter Popover in Transactions Tab */
+.tx-bar-wrap {
+  position: relative;
+  z-index: 4;
+  margin: 6px 0 8px;
+}
+.tx-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tx-search {
   flex: 1;
   min-width: 0;
-}
-.flt2 > button {
-  padding: 0 15px;
-  border: 1px solid rgba(201, 74, 94, 0.38);
-  color: var(--out);
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px 0 14px;
   background: var(--surface);
+  border: 1px solid var(--br);
   border-radius: 999px;
+  box-shadow: var(--elev-flat);
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.tx-search:focus-within {
+  border-color: var(--sec);
+  box-shadow: 0 0 0 3px rgba(23, 74, 124, 0.09);
+}
+.tx-search > svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: var(--dim);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke .18s ease;
+}
+.tx-search:focus-within > svg { stroke: var(--sec); }
+.tx-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  padding: 0;
+  border-radius: 0;
   font-family: var(--sans);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--tx);
+}
+.tx-search input:focus { border: 0; background: none; }
+.tx-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
+.tx-clr {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--tonal);
+  color: var(--tx);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.tx-clr:hover { background: var(--tonal-deep); }
+.tx-clr svg {
+  width: 12.5px;
+  height: 12.5px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
 }
 
-/* Custom Architectural Dropdowns (.csel & #dd-menu) */
-.csel { position: relative; min-width: 0; }
-.csel-native { display: none !important; }
+.flt-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--br);
+  background: var(--surface);
+  color: var(--tx);
+  box-shadow: var(--elev-flat);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.flt-btn:hover { border-color: var(--br-strong); }
+.flt-btn svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.95;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.flt-btn.has-f {
+  border-color: rgba(23, 74, 124, 0.36);
+  color: var(--sec);
+}
+.flt-btn.open {
+  background: var(--sec);
+  border-color: var(--sec);
+  color: #ffffff;
+}
+.flt-cnt {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--ac);
+  color: var(--tx);
+  border: 1.5px solid var(--bg);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+}
 
-.csel-btn {
-  width: 100%;
+.flt-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--br-strong);
+  border-radius: 24px;
+  box-shadow: 0 18px 42px rgba(23, 74, 124, 0.16), 0 2px 8px rgba(23, 74, 124, 0.05);
+  padding: 14px 15px 15px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: top right;
+  transform: translate3d(0, -8px, 0) scale(0.96);
+  transition: opacity .18s ease, transform .26s var(--ease-spring), visibility 0s linear .26s;
+}
+.flt-pop.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: opacity .18s ease, transform .26s var(--ease-spring), visibility 0s;
+}
+.flt-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  text-align: left;
-  background: var(--surface);
-  border: 1px solid var(--br);
-  border-radius: 999px;
-  padding: 7px 9px 7px 14px;
+  margin-bottom: 8px;
+}
+.flt-head b {
   font-family: var(--sans);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--tx);
-  box-shadow: 0 1px 3px rgba(23, 74, 124, 0.03);
 }
-.csel-btn:hover { border-color: var(--br-strong); }
+.flt-rst {
+  padding: 3.5px 11px;
+  border: 1px solid rgba(201, 74, 94, 0.36);
+  color: var(--out);
+  background: var(--surface);
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.flt-rst:hover { background: rgba(201, 74, 94, 0.08); }
+.flt-pop .seg {
+  background: var(--tonal);
+  border-color: transparent;
+  margin: 0 0 12px;
+}
+
+.flt2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.flt-col { min-width: 0; }
+.flt-lbl {
+  display: block;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tx);
+  opacity: 0.72;
+  margin: 0 0 5px 4px;
+}
+.flt2 .csel,
+.flt2 select {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Custom Architectural Dropdowns (.csel & #dd-menu) */
+/* ... existing code ... -->
 .csel.open .csel-btn {
   border-color: var(--sec);
   box-shadow: 0 0 0 3px rgba(23, 74, 124, 0.10);
 }
 
 .flt2 .csel-btn {
-  padding: 7px 8px 7px 13px;
+  padding: 8px 8px 8px 13px;
   font-size: 12.5px;
   font-weight: 600;
+  background: var(--tonal);
+  border-color: transparent;
+  box-shadow: none;
 }
-.flt2 .csel.filtered .csel-btn {
+.flt2 .csel-btn:hover { background: var(--tonal-deep); }
+.flt2 .csel .csel-arr { background: rgba(255, 255, 255, 0.78); }
+.flt2 .csel.filtered .csel-btn,
+.flt2 .csel.open .csel-btn {
   border-color: rgba(23, 74, 124, 0.34);
   background: #ffffff;
 }
@@ -1887,15 +2056,49 @@ input:focus, select:focus {
     </section>
 
     <section id="p-list" class="hide">
-      <div class="seg" id="flt">
-        <button data-v="all" class="on">All</button>
-        <button data-v="Pengeluaran">Expense</button>
-        <button data-v="Pemasukan">Income</button>
-      </div>
-      <div class="flt2">
-        <select id="fd" aria-label="Filter by date"></select>
-        <select id="fk" aria-label="Filter by category"></select>
-        <button id="frs" class="hide">Reset</button>
+      <div class="tx-bar-wrap" id="tx-bar-wrap">
+        <div class="tx-bar">
+          <div class="tx-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="fq" type="search" placeholder="Search category or notes…" autocomplete="off" spellcheck="false" aria-label="Search category or notes">
+            <button type="button" id="fq-clr" class="tx-clr hide" aria-label="Clear search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+          <button type="button" id="flt-btn" class="flt-btn" aria-label="Filter transactions" aria-expanded="false" aria-controls="flt-pop">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3.5 6.5H6M10.5 6.5H20.5"/>
+              <circle cx="8.25" cy="6.5" r="2.25"/>
+              <path d="M3.5 12H13.5M18 12H20.5"/>
+              <circle cx="15.75" cy="12" r="2.25"/>
+              <path d="M3.5 17.5H6M10.5 17.5H20.5"/>
+              <circle cx="8.25" cy="17.5" r="2.25"/>
+            </svg>
+            <span id="flt-cnt" class="flt-cnt num hide">0</span>
+          </button>
+        </div>
+
+        <div class="flt-pop" id="flt-pop" role="region" aria-label="Transaction filters" aria-hidden="true">
+          <div class="flt-head">
+            <b>Filter transactions</b>
+            <button type="button" id="frs" class="flt-rst hide">Reset</button>
+          </div>
+          <div class="seg" id="flt">
+            <button type="button" data-v="all" class="on">All</button>
+            <button type="button" data-v="Pengeluaran">Expense</button>
+            <button type="button" data-v="Pemasukan">Income</button>
+          </div>
+          <div class="flt2">
+            <div class="flt-col">
+              <small class="flt-lbl">Date</small>
+              <select id="fd" aria-label="Filter by date"></select>
+            </div>
+            <div class="flt-col">
+              <small class="flt-lbl">Category</small>
+              <select id="fk" aria-label="Filter by category"></select>
+            </div>
+          </div>
+        </div>
       </div>
       <div id="txs"></div>
     </section>
@@ -2248,6 +2451,8 @@ let S = {
   f: 'all',
   fd: '',
   fk: '',
+  q: '',
+  fltOpen: false,
   sel: null,
   sk: -1,
   priv: (() => { try { return localStorage.getItem('trk_priv') === '1'; } catch (e) { return false; } })(),
@@ -2493,7 +2698,10 @@ function syncGridIcon() {
 function toggleGridMenu(force) {
   const next = typeof force === 'boolean' ? force : !gridOpen;
   if (next === gridOpen) return;
-  if (next) closeDropdown();
+  if (next) {
+    closeDropdown();
+    toggleFltPanel(false);
+  }
   gridOpen = next;
   $('#grid-popup').classList.toggle('open', gridOpen);
   $('#grid-popup').setAttribute('aria-hidden', String(!gridOpen));
@@ -2512,6 +2720,7 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if (activeDdSel) { closeDropdown(true); return; }
+    if (S.fltOpen) { toggleFltPanel(false); return; }
     if (gridOpen) { toggleGridMenu(false); return; }
     if ($('#sheet').classList.contains('open')) sheet(false);
   }
@@ -2522,6 +2731,7 @@ function show(t) {
   const dir = TAB_ORDER.indexOf(t) - TAB_ORDER.indexOf(prev);
   S.tab = t;
   closeDropdown();
+  toggleFltPanel(false);
   toggleGridMenu(false);
   hideTip();
   ['home', 'list', 'rep', 'tren'].forEach(x => $('#p-' + x).classList.toggle('hide', x !== t));
@@ -2850,6 +3060,31 @@ function renderHome() {
 }
 
 const CALSVG = '<svg viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>';
+
+function toggleFltPanel(force) {
+  const next = typeof force === 'boolean' ? force : !S.fltOpen;
+  if (next === S.fltOpen) return;
+  if (!next) closeDropdown();
+  else toggleGridMenu(false);
+  S.fltOpen = next;
+  $('#flt-pop').classList.toggle('open', next);
+  $('#flt-pop').setAttribute('aria-hidden', String(!next));
+  $('#flt-btn').classList.toggle('open', next);
+  $('#flt-btn').setAttribute('aria-expanded', String(next));
+  if (next) requestAnimationFrame(() => syncSeg($('#flt'), true));
+}
+
+$('#flt-btn').onclick = e => {
+  e.stopPropagation();
+  toggleFltPanel();
+};
+
+document.addEventListener('pointerdown', e => {
+  if (!S.fltOpen) return;
+  if (e.target.closest('#flt-pop') || e.target.closest('#flt-btn') || e.target.closest('#dd-menu')) return;
+  toggleFltPanel(false);
+});
+
 function renderList() {
   const d = S.d; if (!d) return;
   const base = d.list.map((t, i) => [t, i]).filter(x => S.f === 'all' || x[0].tipe === S.f);
@@ -2860,8 +3095,30 @@ function renderList() {
   $('#fk').innerHTML = '<option value="">All categories</option>' + kts.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
   $('#fd').value = S.fd; $('#fk').value = S.fk;
   syncSelect($('#fd')); syncSelect($('#fk'));
-  $('#frs').classList.toggle('hide', !(S.fd || S.fk));
-  const l = base.filter(x => (!S.fd || x[0].tgl === S.fd) && (!S.fk || x[0].kat === S.fk));
+
+  if ($('#fq').value !== S.q) $('#fq').value = S.q;
+  const qRaw = S.q.trim().toLowerCase();
+  const qTokens = qRaw ? qRaw.split(/\s+/).filter(Boolean) : [];
+  $('#fq-clr').classList.toggle('hide', !S.q.length);
+
+  const activeFltCount = (S.f !== 'all' ? 1 : 0) + (S.fd ? 1 : 0) + (S.fk ? 1 : 0);
+  $('#frs').classList.toggle('hide', activeFltCount === 0);
+  $('#flt-btn').classList.toggle('has-f', activeFltCount > 0);
+  $('#flt-cnt').textContent = String(activeFltCount);
+  $('#flt-cnt').classList.toggle('hide', activeFltCount === 0);
+
+  const l = base.filter(([t]) => {
+    if (S.fd && t.tgl !== S.fd) return false;
+    if (S.fk && t.kat !== S.fk) return false;
+    if (qTokens.length) {
+      const katLow = t.kat.toLowerCase();
+      const catLow = (t.cat || '').toLowerCase();
+      // Jika kategori sudah dikunci lewat filter, kata pencarian yang bukan bagian nama kategori wajib cocok di notes
+      if (!qTokens.every(w => katLow.includes(w) || catLow.includes(w))) return false;
+    }
+    return true;
+  });
+
   const groups = new Map();
   l.forEach(item => {
     const dt = item[0].tgl;
@@ -2878,11 +3135,21 @@ function renderList() {
     h += `<div class="dh">${CALSVG}<b>${fdateHtml(dt)}</b><em${netCls ? ` class="${netCls}"` : ''}>${netHtml}</em></div>`
       + `<div class="card tx-grp">${items.map(([t, i]) => row(t, i)).join('')}</div>`;
   });
-  $('#txs').innerHTML = h || `<div class="card" style="margin-top:14px">${S.fd || S.fk ? '<div class="empty">No transactions match this filter.</div>' : EMPTY}</div>`;
+  const hasAnyFilter = activeFltCount > 0 || qTokens.length > 0;
+  $('#txs').innerHTML = h || `<div class="card" style="margin-top:14px">${hasAnyFilter ? '<div class="empty">No transactions match your search or filter.</div>' : EMPTY}</div>`;
 }
 $('#fd').onchange = e => { S.fd = e.target.value; renderList(); };
 $('#fk').onchange = e => { S.fk = e.target.value; renderList(); };
-$('#frs').onclick = () => { S.fd = ''; S.fk = ''; closeDropdown(); renderList(); };
+$('#fq').onfocus = () => toggleFltPanel(false);
+$('#fq').oninput = e => { S.q = e.target.value; renderList(); };
+$('#fq-clr').onclick = () => { S.q = ''; $('#fq').value = ''; renderList(); $('#fq').focus(); };
+$('#frs').onclick = () => {
+  S.f = 'all'; S.fd = ''; S.fk = '';
+  $$('#flt button').forEach(b => b.classList.toggle('on', b.dataset.v === 'all'));
+  syncSeg($('#flt'), false);
+  closeDropdown();
+  renderList();
+};
 
 function setChart(k, cfg) { ch[k] && ch[k].destroy(); ch[k] = new Chart($('#' + k), cfg); }
 function chartBase() {
@@ -3613,7 +3880,10 @@ document.addEventListener('wheel', e => {
 
 function sheet(open) {
   closeDropdown();
-  if (open) toggleGridMenu(false);
+  if (open) {
+    toggleFltPanel(false);
+    toggleGridMenu(false);
+  }
   hideTip();
   $('#sheet').classList.toggle('open', open);
   $('#bd').classList.toggle('open', open);
