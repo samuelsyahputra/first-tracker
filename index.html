@@ -1684,7 +1684,34 @@ input:focus, select:focus {
 }
 
 /* Custom Architectural Dropdowns (.csel & #dd-menu) */
-/* ... existing code ... -->
+.csel {
+  position: relative;
+  min-width: 0;
+}
+.csel-native {
+  display: none !important;
+}
+.csel-btn {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 9px 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--br);
+  background: var(--surface);
+  box-shadow: var(--elev-flat);
+  color: var(--tx);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+}
+.csel-btn:hover {
+  border-color: var(--br-strong);
+}
 .csel.open .csel-btn {
   border-color: var(--sec);
   box-shadow: 0 0 0 3px rgba(23, 74, 124, 0.10);
