@@ -9,10 +9,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com;">
+<!-- CSP diperbarui agar mengizinkan stylesheet & webfont Phosphor Icons dari cdn.jsdelivr.net -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net;">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/duotone/style.css" rel="stylesheet">
 <link rel="apple-touch-icon" href="./icons/icon-180.png">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -395,7 +398,7 @@ section > h2 {
   animation: barGrow .58s var(--ease-out) both;
 }
 
-/* [4A, 4C, 4D — Without 4B] Transactions List, Circular Avatars & Capsule Controls */
+/* [4A, 4C, 4D] Transactions List, Circular Avatars & Capsule Controls */
 .tx {
   display: grid;
   grid-template-columns: 42px 1fr auto;
@@ -425,7 +428,8 @@ section > h2 {
   transition: transform .2s var(--ease-spring), background .18s ease;
 }
 .tx:active .av { transform: scale(0.93); }
-.av.em { font-size: 18px; font-weight: 400; line-height: 1; }
+.av.ic { font-size: 20px; font-weight: 400; line-height: 1; }
+.av.ic i { display: block; line-height: 1; }
 .av.neg { color: var(--tx); background: var(--tonal); }
 .av.pos { color: var(--tx); background: var(--ac-bg); }
 
@@ -697,7 +701,8 @@ section > h2 {
   border-radius: 16px;
   border-bottom-color: transparent;
 }
-.lg i {
+/* Direct child selector agar tidak mengecilkan ikon Phosphor di dalam span */
+.lg > i {
   width: 12px;
   height: 12px;
   border-radius: 50%;
@@ -806,6 +811,8 @@ section > h2 {
   font-style: normal;
   color: var(--tx);
 }
+.mv-ic.ic { font-size: 19px; font-weight: 400; line-height: 1; }
+.mv-ic.ic i { display: block; line-height: 1; }
 
 .mv-info { min-width: 0; }
 .mv-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
@@ -1190,30 +1197,124 @@ input:focus, select:focus {
 }
 .amt input:focus { border: 0; background: none; }
 
-#baru-wrap {
-  margin-top: 10px;
-  animation: fadeRise .24s var(--ease-out) both;
+/* Phosphor Category Inline Icons & Curated Picker */
+.kat-ic {
+  display: inline-block;
+  font-size: 1.18em;
+  line-height: 1;
+  vertical-align: -0.15em;
+  margin-right: 5px;
+  text-transform: none;
+  letter-spacing: 0;
 }
-.epick { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 6px; }
-.eb {
-  height: 38px;
-  border: 1px solid transparent;
-  border-radius: 12px;
+
+.kat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.kat-row select { flex: 1; min-width: 0; }
+
+.kat-prev {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 14px;
+  border: 1px solid var(--br);
   background: var(--tonal);
-  font-size: 18px;
+  color: var(--tx);
+  font-size: 21px;
   display: grid;
   place-items: center;
   padding: 0;
 }
+.kat-prev i { display: block; line-height: 1; }
+.kat-prev:hover { border-color: var(--br-strong); background: var(--tonal-deep); }
+.kat-prev.active {
+  background: var(--ac-bg);
+  border-color: var(--ac);
+}
+
+#baru-wrap, #ikon-wrap {
+  margin-top: 10px;
+  animation: fadeRise .24s var(--ease-out) both;
+}
+
+.ip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0 6px;
+}
+.ip-save {
+  border: 1px solid var(--ac-br);
+  background: var(--ac-bg);
+  color: var(--tx);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.ip-save:hover:not(:disabled) { background: var(--ac); }
+.ip-save:disabled { opacity: .65; cursor: default; }
+
+.ip-search-wrap {
+  position: relative;
+  margin-bottom: 8px;
+}
+.ip-search-wrap > i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: var(--dim);
+  pointer-events: none;
+}
+.ip-search-wrap input {
+  padding: 9px 12px 9px 35px;
+  font-size: 13px;
+  border-radius: 12px;
+}
+
+.epick {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  max-height: 172px;
+  overflow-y: auto;
+  padding: 2px;
+}
+.eb {
+  height: 40px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--tonal);
+  color: var(--tx);
+  font-size: 20px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.eb i { display: block; line-height: 1; }
+.eb:hover { background: var(--tonal-deep); }
 .eb.on {
   background: var(--ac-bg);
   border-color: var(--ac);
   animation: calPop .24s var(--ease-spring);
 }
-
-.ecust { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
-.ecust span { font-family: var(--sans); font-size: 12px; color: var(--tx); font-weight: 500; white-space: nowrap; }
-.ecust input { width: 72px; text-align: center; padding: 8px; font-size: 18px; }
+.ip-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--dim);
+  padding: 16px 8px;
+}
 
 .btn {
   width: 100%;
@@ -1697,17 +1798,29 @@ input:focus, select:focus {
       <span>Rp</span>
       <input id="nom" inputmode="numeric" placeholder="0" autocomplete="off" aria-label="Amount">
     </div>
+
     <label for="kat">Category</label>
-    <select id="kat" aria-label="Category"></select>
-    <div id="baru-wrap" class="hide">
-      <input id="baru" placeholder="New category name" maxlength="30">
-      <label style="margin-top:12px">Category icon (Emoji)</label>
-      <div class="epick" id="epick"></div>
-      <div class="ecust">
-        <span>Or custom emoji:</span>
-        <input id="ikon-custom" placeholder="😀" maxlength="8" autocomplete="off" aria-label="Custom emoji">
-      </div>
+    <div class="kat-row">
+      <button type="button" id="kat-prev" class="kat-prev" title="Choose category icon" aria-label="Choose category icon">
+        <i class="ph-duotone ph-tag" aria-hidden="true"></i>
+      </button>
+      <select id="kat" aria-label="Category"></select>
     </div>
+    <div id="baru-wrap" class="hide">
+      <input id="baru" placeholder="New category name (e.g. Fuel, Wifi, Gym)" maxlength="30" autocomplete="off">
+    </div>
+    <div id="ikon-wrap" class="hide">
+      <div class="ip-head">
+        <label for="ikon-search" style="margin:0">Category icon</label>
+        <button type="button" id="ikon-save-only" class="ip-save hide">Update icon</button>
+      </div>
+      <div class="ip-search-wrap">
+        <i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i>
+        <input id="ikon-search" placeholder="Search icons (e.g. food, makan, bensin, wifi)…" autocomplete="off">
+      </div>
+      <div class="epick" id="epick"></div>
+    </div>
+
     <label for="tgl">Date</label>
     <input type="date" id="tgl">
     <label for="cat">Note</label>
@@ -1834,9 +1947,104 @@ const CAT_PAL = [
 ];
 const catCol = j => CAT_PAL[j % CAT_PAL.length];
 
-const EMOJI_PRESET = {
-  Pengeluaran: ['🍔','☕','🚗','🛒','🧾','🎬','💊','🏠','👕','📱','✈️','🎓','🎁','🐾','⚡','📦'],
-  Pemasukan: ['💰','🎁','💵','💼','📈','🏦','🪙','🎉','💎','✨']
+/* Curated Phosphor Duotone Icons Catalog with English & Indonesian Keywords */
+const PH_ICONS = [
+  // Expense — Food & Drinks
+  { s: 'fork-knife', t: 'Pengeluaran', l: 'Food & Dining', k: 'food makan kuliner resto warung sarapan siang malam nasi' },
+  { s: 'coffee', t: 'Pengeluaran', l: 'Coffee & Drinks', k: 'coffee kopi cafe teh minuman boba nongkrong snacks jajan' },
+  { s: 'hamburger', t: 'Pengeluaran', l: 'Snacks & Fast Food', k: 'snack cemilan burger fastfood roti gorengan' },
+  { s: 'pizza', t: 'Pengeluaran', l: 'Delivery & Takeout', k: 'pizza gofood grabfood shopeefood pesan antar' },
+  { s: 'cooking-pot', t: 'Pengeluaran', l: 'Groceries & Kitchen', k: 'groceries masak dapur sayur sembako beras pasar' },
+  { s: 'cake', t: 'Pengeluaran', l: 'Bakery & Dessert', k: 'cake kue ulang tahun dessert manis es krim' },
+
+  // Expense — Transport & Travel
+  { s: 'car', t: 'Pengeluaran', l: 'Car & Ride', k: 'transport car mobil taksi grabcar gocar tol parkir cuci' },
+  { s: 'motorcycle', t: 'Pengeluaran', l: 'Motorcycle', k: 'motor ojek ojol goride grabbike oli bengkel' },
+  { s: 'gas-pump', t: 'Pengeluaran', l: 'Fuel & Gas', k: 'fuel gas bensin bbm pertamina shell solar' },
+  { s: 'bus', t: 'Pengeluaran', l: 'Bus & Transit', k: 'bus transjakarta angkot umum' },
+  { s: 'train', t: 'Pengeluaran', l: 'Train & Commuter', k: 'train kereta krl mrt lrt kai stasiun' },
+  { s: 'airplane-tilt', t: 'Pengeluaran', l: 'Flights & Travel', k: 'travel flight pesawat liburan holiday trip wisata' },
+
+  // Expense — Shopping & Personal
+  { s: 'shopping-bag', t: 'Pengeluaran', l: 'Shopping', k: 'shopping belanja mall tokped shopee lazada online' },
+  { s: 'shopping-cart', t: 'Pengeluaran', l: 'Supermarket', k: 'supermarket minimarket indomaret alfamart bulanan' },
+  { s: 'storefront', t: 'Pengeluaran', l: 'Store & Market', k: 'toko warung kelontong umkm' },
+  { s: 't-shirt', t: 'Pengeluaran', l: 'Clothing & Laundry', k: 'clothing baju pakaian celana sepatu fashion laundry skincare' },
+  { s: 'scissors', t: 'Pengeluaran', l: 'Salon & Grooming', k: 'cukur barber salon potong rambut perawatan' },
+
+  // Expense — Housing, Bills & Utilities
+  { s: 'receipt', t: 'Pengeluaran', l: 'Bills & Taxes', k: 'bills tagihan pajak pbb iuran admin denda' },
+  { s: 'house', t: 'Pengeluaran', l: 'Housing & Rent', k: 'home rumah kos kost kontrakan sewa kpr ipl' },
+  { s: 'lightning', t: 'Pengeluaran', l: 'Electricity', k: 'electricity listrik pln token daya' },
+  { s: 'drop', t: 'Pengeluaran', l: 'Water Utility', k: 'water air pdam galon' },
+  { s: 'wifi-high', t: 'Pengeluaran', l: 'Internet & Wi-Fi', k: 'wifi internet indihome biznet broadband' },
+  { s: 'device-mobile', t: 'Pengeluaran', l: 'Phone & Mobile Data', k: 'phone pulsa kuota paket data hp ponsel' },
+  { s: 'credit-card', t: 'Pengeluaran', l: 'Credit & Installment', k: 'credit cicilan kartu kredit paylater hutang pinjaman' },
+  { s: 'wrench', t: 'Pengeluaran', l: 'Maintenance & Repair', k: 'repair servis perbaikan tukang renovasi alat' },
+  { s: 'bed', t: 'Pengeluaran', l: 'Hotel & Furniture', k: 'hotel penginapan kamar perabot kasur furniture' },
+
+  // Expense — Entertainment, Tech & Hobbies
+  { s: 'film-slate', t: 'Pengeluaran', l: 'Entertainment', k: 'entertainment hiburan bioskop nonton film netflix' },
+  { s: 'game-controller', t: 'Pengeluaran', l: 'Games & Hobbies', k: 'game gaming steam voucher topup mainan hobi' },
+  { s: 'music-notes', t: 'Pengeluaran', l: 'Music & Streaming', k: 'music musik spotify konser langganan' },
+  { s: 'ticket', t: 'Pengeluaran', l: 'Events & Tickets', k: 'ticket tiket acara pameran rekreasi' },
+  { s: 'laptop', t: 'Pengeluaran', l: 'Tech & Software', k: 'tech laptop komputer gadget software cloud domain' },
+
+  // Expense — Health, Education, Family & Social
+  { s: 'pill', t: 'Pengeluaran', l: 'Health & Pharmacy', k: 'health obat apotek vitamin suplemen medis' },
+  { s: 'first-aid', t: 'Pengeluaran', l: 'Clinic & Doctor', k: 'doctor dokter rumah sakit klinik gigi periksa lab bpjs' },
+  { s: 'heartbeat', t: 'Pengeluaran', l: 'Insurance & Care', k: 'insurance asuransi kesehatan jiwa premi' },
+  { s: 'barbell', t: 'Pengeluaran', l: 'Fitness & Sports', k: 'gym olahraga fitness futsal badminton lari renang' },
+  { s: 'graduation-cap', t: 'Pengeluaran', l: 'Education', k: 'education pendidikan sekolah kuliah kampus spp kursus les' },
+  { s: 'book-open', t: 'Pengeluaran', l: 'Books & Stationery', k: 'book buku alat tulis fotokopi print' },
+  { s: 'baby', t: 'Pengeluaran', l: 'Kids & Family', k: 'baby kids anak bayi susu popok keluarga' },
+  { s: 'paw-print', t: 'Pengeluaran', l: 'Pets', k: 'pet hewan kucing anjing pakan petshop' },
+  { s: 'hand-heart', t: 'Pengeluaran', l: 'Charity & Social', k: 'charity amal sedekah zakat infaq donasi kondangan' },
+  { s: 'package', t: 'Pengeluaran', l: 'Other & Package', k: 'other lainnya paket kurir ongkir barang' },
+  { s: 'tag', t: 'Pengeluaran', l: 'General Tag', k: 'general umum kategori label' },
+
+  // Income — Salary, Business & Investments
+  { s: 'wallet', t: 'Pemasukan', l: 'Salary & Payroll', k: 'salary gaji upah pendapatan bulanan payroll dompet' },
+  { s: 'gift', t: 'Pemasukan', l: 'Bonus & Gift', k: 'bonus gift hadiah kado thr angpao reward' },
+  { s: 'coins', t: 'Pemasukan', l: 'Extra Income', k: 'coins extra tambahan komisi tip cashback kembalian' },
+  { s: 'briefcase', t: 'Pemasukan', l: 'Freelance & Project', k: 'freelance kerja proyek klien honor jasa' },
+  { s: 'trend-up', t: 'Pemasukan', l: 'Investment & Return', k: 'investment investasi saham reksadana kripto dividen bunga profit' },
+  { s: 'bank', t: 'Pemasukan', l: 'Bank & Transfer', k: 'bank transfer deposito pencairan rekening' },
+  { s: 'piggy-bank', t: 'Pemasukan', l: 'Savings', k: 'savings tabungan celengan dana darurat' },
+  { s: 'money', t: 'Pemasukan', l: 'Cash & Allowance', k: 'cash tunai uang saku kiriman' },
+  { s: 'buildings', t: 'Pemasukan', l: 'Business & Rental', k: 'business bisnis usaha omzet sewa properti kantor' },
+  { s: 'sparkle', t: 'Pemasukan', l: 'Royalty & Creator', k: 'royalty kreator komisi afiliasi' }
+];
+
+/* Fallback Pemetaan Emoji Lama & Kategori Bawaan ke Slug Phosphor */
+const LEGACY_EMOJI_MAP = {
+  '🍔': 'fork-knife', '☕': 'coffee', '🚗': 'car', '🛒': 'shopping-bag',
+  '🧾': 'receipt', '🎬': 'film-slate', '💊': 'pill', '📦': 'package',
+  '💰': 'wallet', '🎁': 'gift', '💵': 'coins', '🏠': 'house',
+  '👕': 't-shirt', '📱': 'device-mobile', '✈️': 'airplane-tilt', '🎓': 'graduation-cap',
+  '🐾': 'paw-print', '⚡': 'lightning', '💼': 'briefcase', '📈': 'trend-up',
+  '🏦': 'bank', '🪙': 'coins', '🎉': 'ticket', '💎': 'sparkle', '✨': 'tag'
+};
+
+const DEFAULT_SLUG_MAP = {
+  Pengeluaran: {
+    food: 'fork-knife', transport: 'car', shopping: 'shopping-bag', bills: 'receipt',
+    entertainment: 'film-slate', health: 'pill', snacks: 'coffee', other: 'package'
+  },
+  Pemasukan: { salary: 'wallet', bonus: 'gift', other: 'coins' }
+};
+
+const isPhSlug = s => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);
+const resolveSlug = (raw, tipe, kat) => {
+  const s = String(raw || '').trim().toLowerCase().split(':')[0];
+  if (isPhSlug(s)) return s;
+  const orig = String(raw || '').trim();
+  if (LEGACY_EMOJI_MAP[orig]) return LEGACY_EMOJI_MAP[orig];
+  const katKey = String(kat || '').trim().toLowerCase();
+  if (tipe && katKey && DEFAULT_SLUG_MAP[tipe] && DEFAULT_SLUG_MAP[tipe][katKey]) {
+    return DEFAULT_SLUG_MAP[tipe][katKey];
+  }
+  return '';
 };
 
 const shiftYm = (ym, n) => {
@@ -1847,7 +2055,26 @@ const shiftYm = (ym, n) => {
 
 const fdate = t => { const [y, m, d] = t.split('-'); return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' }); };
 const fdateHtml = t => wrapDigits(fdate(t));
-let S = { tab: 'home', tipe: 'Pengeluaran', kat: null, baru: false, ikon: '', ctipe: 'Pengeluaran', trange: '3m', f: 'all', fd: '', fk: '', sel: null, sk: -1, priv: (() => { try { return localStorage.getItem('trk_priv') === '1'; } catch (e) { return false; } })(), bulan: today().slice(0, 7), d: null }, ch = {};
+let S = {
+  tab: 'home',
+  tipe: 'Pengeluaran',
+  kat: null,
+  baru: false,
+  ikon: '',
+  pickOpen: false,
+  manualIkon: false,
+  ikonQ: '',
+  ctipe: 'Pengeluaran',
+  trange: '3m',
+  f: 'all',
+  fd: '',
+  fk: '',
+  sel: null,
+  sk: -1,
+  priv: (() => { try { return localStorage.getItem('trk_priv') === '1'; } catch (e) { return false; } })(),
+  bulan: today().slice(0, 7),
+  d: null
+}, ch = {};
 let trenReqId = 0, subTrenReqId = 0;
 
 /* Motion & Micro-Interaction Helpers */
@@ -2146,7 +2373,7 @@ $('#sm').onchange = $('#sy').onchange = () => {
   load();
 };
 
-/* Lucide Icons */
+/* UI SVG Icons */
 const EYE_ON = '<svg viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYE_OFF = '<svg viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>';
 const UP_RIGHT_SVG = '<svg viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
@@ -2167,17 +2394,24 @@ function setEye(anim) {
 }
 $('#eye').onclick = () => { S.priv = !S.priv; try { localStorage.setItem('trk_priv', S.priv ? '1' : '0'); } catch (e) {} hideTip(); setEye(true); paint(); };
 
+/* Category Phosphor Icon Helpers */
 const getIkon = (tipe, kat, src) => {
   const data = src || S.d;
   return (data && data.ikon && data.ikon[tipe] && data.ikon[tipe][kat]) || '';
 };
-const katLabel = (tipe, kat) => { const ik = getIkon(tipe, kat); return (ik ? esc(ik) + ' ' : '') + esc(kat); };
+const katLabel = (tipe, kat) => {
+  const slug = resolveSlug(getIkon(tipe, kat), tipe, kat);
+  return (slug ? `<i class="ph-duotone ph-${slug} kat-ic" aria-hidden="true"></i>` : '') + esc(kat);
+};
 
 const TRASH_SVG = '<svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>';
 const row = (t, i) => {
   const neg = t.tipe === 'Pengeluaran';
-  const ik = getIkon(t.tipe, t.kat);
-  return `<div class="tx" data-i="${i}"><i class="av ${neg ? 'neg' : 'pos'}${ik ? ' em' : ''}">${esc(ik || t.kat.charAt(0).toUpperCase())}</i><div class="tm"><b>${esc(t.kat)}</b>${t.cat ? `<small>${esc(t.cat)}</small>` : ''}</div><span class="${neg ? 'neg' : 'pos'}">${neg ? '−' : '+'}${rp(t.nom)}</span><div class="act"><div class="act-in"><button type="button" class="del" data-del="${i}">${TRASH_SVG}<span>Delete</span></button></div></div></div>`;
+  const slug = resolveSlug(getIkon(t.tipe, t.kat), t.tipe, t.kat);
+  const avHtml = slug
+    ? `<i class="ph-duotone ph-${slug}" aria-hidden="true"></i>`
+    : esc(t.kat.charAt(0).toUpperCase());
+  return `<div class="tx" data-i="${i}"><span class="av ${neg ? 'neg' : 'pos'}${slug ? ' ic' : ''}">${avHtml}</span><div class="tm"><b>${esc(t.kat)}</b>${t.cat ? `<small>${esc(t.cat)}</small>` : ''}</div><span class="${neg ? 'neg' : 'pos'}">${neg ? '−' : '+'}${rp(t.nom)}</span><div class="act"><div class="act-in"><button type="button" class="del" data-del="${i}">${TRASH_SVG}<span>Delete</span></button></div></div></div>`;
 };
 const EMPTY = '<div class="empty">No transactions this month yet. Tap + to add one.</div>';
 
@@ -2700,8 +2934,11 @@ function renderCategoryMovers(curData, prevData, prevYm, loadingPrev) {
   const maxBar = Math.max(1, ...top.map(x => Math.max(x.cur, x.prev)));
 
   $('#movers').innerHTML = top.map((it, idx) => {
-    const ik = getIkon('Pengeluaran', it.name, curData) || getIkon('Pengeluaran', it.name, prevData);
-    const avatar = ik ? esc(ik) : esc(it.name.charAt(0).toUpperCase());
+    const rawIk = getIkon('Pengeluaran', it.name, curData) || getIkon('Pengeluaran', it.name, prevData);
+    const slug = resolveSlug(rawIk, 'Pengeluaran', it.name);
+    const avatar = slug
+      ? `<i class="ph-duotone ph-${slug}" aria-hidden="true"></i>`
+      : esc(it.name.charAt(0).toUpperCase());
 
     let badgeCls = 'fl', badgeTxt = '0%', badgeSvg = '';
     if (it.prev === 0 && it.cur > 0) {
@@ -2725,7 +2962,7 @@ function renderCategoryMovers(curData, prevData, prevYm, loadingPrev) {
     const diffStr = it.diff === 0 ? '<span class="txt">No change</span>' : `${diffSign}${rp(Math.abs(it.diff))}`;
 
     return `<div class="mv-row">
-      <i class="mv-ic">${avatar}</i>
+      <span class="mv-ic${slug ? ' ic' : ''}">${avatar}</span>
       <div class="mv-info">
         <div class="mv-top"><b>${esc(it.name)}</b></div>
         <div class="mv-sub"><span class="mv-cur">${rp(it.cur)}</span><span>· <span class="txt">prev</span> ${rp(it.prev)}</span></div>
@@ -2900,14 +3137,22 @@ document.addEventListener('click', async e => {
   }
 });
 
+/* Bottom Sheet & Phosphor Category Icon Picker Logic */
 function sheet(open) {
   if (open) toggleGridMenu(false);
   hideTip();
   $('#sheet').classList.toggle('open', open);
   $('#bd').classList.toggle('open', open);
   $('#add').classList.toggle('open', open);
-  if (open) requestAnimationFrame(() => syncSeg($('#tipe'), true));
+  if (open) {
+    requestAnimationFrame(() => syncSeg($('#tipe'), true));
+  } else if (!S.baru && S.pickOpen) {
+    S.pickOpen = false;
+    $('#ikon-wrap').classList.add('hide');
+    updateKatPreview();
+  }
 }
+
 $('#add').onclick = () => {
   const fab = $('#add');
   fab.classList.remove('pulse');
@@ -2918,41 +3163,185 @@ $('#add').onclick = () => {
   sheet(opening);
 };
 $('#close').onclick = $('#bd').onclick = () => sheet(false);
-seg('#tipe', v => { S.tipe = v; S.kat = null; S.baru = false; S.ikon = ''; $('#ikon-custom').value = ''; drawChips(); });
 
-function drawEmojiPicker() {
-  const list = EMOJI_PRESET[S.tipe] || EMOJI_PRESET.Pengeluaran;
-  $('#epick').innerHTML = list.map(em => `<button type="button" class="eb${S.ikon === em ? ' on' : ''}" data-em="${em}">${em}</button>`).join('');
+/* Sinkronisasi peta ikon di seluruh cache bulan localStorage saat ikon kategori diperbarui */
+function syncCachedIkon(ikonMap) {
+  if (!ikonMap) return;
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('trk:')) {
+        const obj = JSON.parse(localStorage.getItem(k));
+        if (obj && typeof obj === 'object') {
+          obj.ikon = ikonMap;
+          localStorage.setItem(k, JSON.stringify(obj));
+        }
+      }
+    }
+  } catch (e) {}
 }
 
-$('#epick').onclick = e => {
-  const b = e.target.closest('.eb'); if (!b) return;
-  S.ikon = S.ikon === b.dataset.em ? '' : b.dataset.em;
-  $('#ikon-custom').value = '';
-  drawEmojiPicker();
+function activeFormSlug() {
+  if (S.ikon && isPhSlug(S.ikon)) return S.ikon;
+  if (S.kat) return resolveSlug(getIkon(S.tipe, S.kat), S.tipe, S.kat) || 'tag';
+  if (S.baru) return S.tipe === 'Pemasukan' ? 'coins' : 'package';
+  return 'tag';
+}
+
+function updateKatPreview() {
+  const slug = activeFormSlug();
+  const btn = $('#kat-prev');
+  btn.innerHTML = `<i class="ph-duotone ph-${slug}" aria-hidden="true"></i>`;
+  btn.classList.toggle('active', Boolean(S.pickOpen || S.baru));
+
+  const existingCur = S.kat ? resolveSlug(getIkon(S.tipe, S.kat), S.tipe, S.kat) : '';
+  const canQuickUpdate = Boolean(!S.baru && S.kat && S.ikon && S.ikon !== existingCur);
+  $('#ikon-save-only').classList.toggle('hide', !canQuickUpdate);
+}
+
+function drawIconPicker() {
+  const q = String(S.ikonQ || '').trim().toLowerCase();
+  const sorted = [...PH_ICONS].sort((a, b) => (a.t === S.tipe ? 0 : 1) - (b.t === S.tipe ? 0 : 1));
+  const list = q
+    ? sorted.filter(x => x.s.includes(q) || x.l.toLowerCase().includes(q) || x.k.includes(q))
+    : sorted;
+  const cur = activeFormSlug();
+
+  $('#epick').innerHTML = list.length
+    ? list.map(x => `<button type="button" class="eb${cur === x.s ? ' on' : ''}" data-slug="${x.s}" title="${esc(x.l)}"><i class="ph-duotone ph-${x.s}" aria-hidden="true"></i></button>`).join('')
+    : '<div class="ip-empty">No matching icon found.</div>';
+}
+
+function resetKatState() {
+  S.kat = null;
+  S.baru = false;
+  S.ikon = '';
+  S.pickOpen = false;
+  S.manualIkon = false;
+  S.ikonQ = '';
+  $('#baru').value = '';
+  $('#ikon-search').value = '';
+}
+
+seg('#tipe', v => {
+  S.tipe = v;
+  resetKatState();
+  drawChips();
+});
+
+$('#kat-prev').onclick = () => {
+  if (!S.kat && !S.baru) {
+    S.baru = true;
+    S.pickOpen = true;
+    S.manualIkon = false;
+    S.ikon = S.tipe === 'Pemasukan' ? 'coins' : 'package';
+    drawChips();
+    $('#baru').focus();
+    return;
+  }
+  S.pickOpen = !S.pickOpen;
+  $('#ikon-wrap').classList.toggle('hide', !S.pickOpen);
+  updateKatPreview();
+  if (S.pickOpen) drawIconPicker();
 };
 
-$('#ikon-custom').oninput = e => {
-  S.ikon = e.target.value.trim();
-  $$('#epick .eb.on').forEach(x => x.classList.remove('on'));
+$('#epick').onclick = e => {
+  const b = e.target.closest('.eb');
+  if (!b || !b.dataset.slug) return;
+  S.ikon = b.dataset.slug;
+  S.manualIkon = true;
+  updateKatPreview();
+  drawIconPicker();
+};
+
+$('#ikon-search').oninput = e => {
+  S.ikonQ = e.target.value;
+  drawIconPicker();
+};
+
+/* Auto-suggest Phosphor icon saat pengguna mengetik nama kategori baru */
+$('#baru').oninput = e => {
+  if (S.manualIkon) return;
+  const raw = e.target.value.toLowerCase().trim();
+  const words = raw.split(/\s+/).filter(w => w.length >= 2);
+  if (!words.length) {
+    S.ikon = S.tipe === 'Pemasukan' ? 'coins' : 'package';
+    updateKatPreview();
+    drawIconPicker();
+    return;
+  }
+  const sorted = [...PH_ICONS].sort((a, b) => (a.t === S.tipe ? 0 : 1) - (b.t === S.tipe ? 0 : 1));
+  const match = sorted.find(x =>
+    words.some(w => x.k.split(' ').some(kw => kw.startsWith(w)) || x.s.includes(w))
+  );
+  if (match && match.s !== S.ikon) {
+    S.ikon = match.s;
+    updateKatPreview();
+    drawIconPicker();
+    const activeBtn = $('#epick .eb.on');
+    if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+};
+
+/* Simpan perubahan ikon kategori yang sudah ada tanpa perlu menambah transaksi baru */
+$('#ikon-save-only').onclick = async () => {
+  if (!S.kat || !S.ikon) return;
+  const btn = $('#ikon-save-only');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin sm"></span>Saving…';
+  try {
+    S.d = await run('simpan_kategori', {
+      data: { tipe: S.tipe, kategori: S.kat, ikon: S.ikon },
+      bulan: S.bulan
+    });
+    cset(S.bulan, S.d);
+    syncCachedIkon(S.d.ikon);
+    S.ikon = '';
+    S.pickOpen = false;
+    paint();
+    toast('Category icon updated');
+  } catch (err) {
+    toast(err.message || 'Failed to update icon', true);
+  }
+  btn.disabled = false;
+  btn.textContent = 'Update icon';
 };
 
 function drawChips() {
-  const l = S.d ? S.d.kategori[S.tipe] : [], i = S.kat === null ? -1 : l.indexOf(S.kat);
+  const l = S.d ? S.d.kategori[S.tipe] : [];
+  const i = S.kat === null ? -1 : l.indexOf(S.kat);
   $('#kat').innerHTML = '<option value="" disabled>Select category</option>'
-    + l.map((k, j) => {
-        const ik = getIkon(S.tipe, k);
-        return `<option value="${j}">${ik ? esc(ik) + ' ' : ''}${esc(k)}</option>`;
-      }).join('') + '<option value="new">+ New category…</option>';
+    + l.map((k, j) => `<option value="${j}">${esc(k)}</option>`).join('')
+    + '<option value="new">+ New category…</option>';
   $('#kat').value = S.baru ? 'new' : i >= 0 ? String(i) : '';
   $('#baru-wrap').classList.toggle('hide', !S.baru);
-  if (S.baru) drawEmojiPicker();
+  $('#ikon-wrap').classList.toggle('hide', !(S.baru || S.pickOpen));
+  updateKatPreview();
+  if (S.baru || S.pickOpen) drawIconPicker();
 }
+
 $('#kat').onchange = e => {
   const v = e.target.value;
-  if (v === 'new') { S.baru = true; S.kat = null; S.ikon = ''; $('#ikon-custom').value = ''; drawChips(); $('#baru').focus(); }
-  else { S.baru = false; S.kat = S.d.kategori[S.tipe][+v]; S.ikon = ''; drawChips(); }
+  S.ikonQ = '';
+  $('#ikon-search').value = '';
+  if (v === 'new') {
+    S.baru = true;
+    S.kat = null;
+    S.pickOpen = true;
+    S.manualIkon = false;
+    S.ikon = S.tipe === 'Pemasukan' ? 'coins' : 'package';
+    drawChips();
+    $('#baru').focus();
+  } else {
+    S.baru = false;
+    S.kat = S.d.kategori[S.tipe][+v];
+    S.ikon = '';
+    S.pickOpen = false;
+    S.manualIkon = false;
+    drawChips();
+  }
 };
+
 $('#nom').oninput = e => { const n = e.target.value.replace(/\D/g, '').replace(/^0+/, ''); e.target.value = n ? (+n).toLocaleString('id-ID') : ''; };
 
 $('#simpan').onclick = async () => {
@@ -2970,11 +3359,20 @@ $('#simpan').onclick = async () => {
       tanggal: $('#tgl').value,
       catatan: $('#cat').value.trim()
     };
-    if (S.baru && S.ikon) payloadData.ikon = S.ikon;
+    if (S.baru) {
+      payloadData.ikon = S.ikon || (S.tipe === 'Pemasukan' ? 'coins' : 'package');
+    } else if (S.ikon) {
+      payloadData.ikon = S.ikon;
+    }
     S.d = await run('tambah', { data: payloadData, bulan: S.bulan });
-    $('#nom').value = ''; $('#cat').value = ''; $('#baru').value = ''; $('#ikon-custom').value = '';
-    S.baru = false; S.kat = null; S.ikon = '';
-    cset(S.bulan, S.d); sheet(false); paint(); toast('Transaction saved');
+    $('#nom').value = '';
+    $('#cat').value = '';
+    resetKatState();
+    cset(S.bulan, S.d);
+    syncCachedIkon(S.d.ikon);
+    sheet(false);
+    paint();
+    toast('Transaction saved');
   } catch (e) {
     toast((e && e.message) || 'Failed to save, please try again', true);
   }
